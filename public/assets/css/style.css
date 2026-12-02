@@ -2031,14 +2031,17 @@ footer {
   margin-bottom: 20px;
 }
 /* 便签贴纸：低饱和纸片 + 顶部胶带；角度/偏移按便签随机，模拟随手贴 */
+/* 便签 = 一张明信片：左边照片 + 右下角一排信息，右边是可撕的票根（留言写在这里） */
 .note {
   --ink-note: #2A2F25;
   --ink-note-dim: #6A6F5C;
-  background: var(--paper, #ECE7DC);
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  border-radius: 6px;
-  padding: 24px 22px 16px;
+  --tt-paper: var(--paper, #ECE7DC);
   position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--tt-paper);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  border-radius: 10px;
   transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg));
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
@@ -2049,6 +2052,114 @@ footer {
   transform: translate(var(--dx, 0px), calc(var(--dy, 0px) - 6px)) rotate(0deg);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
 }
+
+/* 左半：照片 + 作者 */
+.note-body {
+  position: relative;
+  flex: 1 1 52%;
+  min-width: 0;
+  padding: 9px 9px 8px;
+  border-radius: 10px 0 0 10px;
+}
+.note-pic {
+  aspect-ratio: 16 / 10;
+  border-radius: 7px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.06);
+}
+.note-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92);
+}
+
+/* 齿孔：正好落在两半的交界线上 */
+.note-body::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -5px;
+  width: 10px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle 2.6px at 50% 50%, rgba(10, 14, 12, 0.32) 96%, transparent 100%);
+  background-size: 10px 11px;
+  background-repeat: repeat-y;
+  opacity: calc(1 - var(--tear, 0));
+}
+
+/* 右半：票根，留言写在这里，可以整块撕下来 */
+.note-stub {
+  position: relative;
+  flex: 1 1 48%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 10px 15px;
+  border-radius: 0 10px 10px 0;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: left center;
+  will-change: transform;
+  z-index: 3;
+}
+.note-stub:active { cursor: grabbing; }
+.note-stub .tt-tip {
+  position: absolute;
+  right: 11px;
+  top: 10px;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: rgba(42, 47, 37, 0.26);
+  transition: color 0.3s;
+  pointer-events: none;
+}
+.note-stub:hover .tt-tip { color: rgba(156, 74, 29, 0.55); }
+
+/* 撕到一半时冒出来的纸纤维 */
+.note-stub::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 6px;
+  bottom: 6px;
+  width: 7px;
+  pointer-events: none;
+  opacity: var(--tear, 0);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.55) 0 1.5px,
+    rgba(0, 0, 0, 0.05) 1.5px 3px,
+    transparent 3px 8px
+  );
+}
+
+/* 撕掉之后：票面铺满，边缘毛边 */
+.note[data-torn] .note-body {
+  flex: 1 1 100%;
+  border-radius: 10px;
+}
+.note[data-torn] .note-body::after { opacity: 0; }
+.note[data-torn] .note-stub { display: none; }
+/* 票根底部那一行在窄卡上容易挤：编号收窄、按钮不换行 */
+.note .foot { white-space: nowrap; }
+.note .no { font-size: 10px; letter-spacing: 0.12em; }
+.note .report { font-size: 11.5px; }
+.note .echo { font-size: 11.5px; padding: 3px 8px; }
+.note[data-torn] { cursor: pointer; }
+.tt-undo {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(42, 47, 37, 0.4);
+  pointer-events: none;
+}
+
 .note .pin { /* 胶带：宽度随机，贴法三选一（居中/偏左/偏右） */
   position: absolute;
   top: -9px;
@@ -2072,10 +2183,10 @@ footer {
   transform: rotate(11deg);
   width: 62px;
 }
-.note .who { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.note .who { display: flex; align-items: center; gap: 9px; margin: 9px 2px 0; }
 .note .ava {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: rgba(42, 47, 37, 0.09);
   color: #9C4A1D;
@@ -2083,20 +2194,20 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   flex-shrink: 0;
 }
 .note .who-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .note .who b {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--ink-note);
 }
-.note .who time { font-size: 11.5px; color: var(--ink-note-dim); letter-spacing: 0.04em; }
+.note .who time { font-size: 10.5px; color: var(--ink-note-dim); letter-spacing: 0.04em; }
 .note .mine {
   margin-left: auto;
   font-style: normal;
@@ -2110,16 +2221,21 @@ footer {
 .note .mine, .note .mine.ex { letter-spacing: 0.08em; }
 .note p {
   font-family: var(--serif);
-  font-size: 14.5px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.78;
   color: var(--ink-note);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .note .foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 14px;
-  padding-top: 12px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
   border-top: 1px dashed rgba(42, 47, 37, 0.22);
 }
 .note .no {
@@ -2164,8 +2280,8 @@ footer {
 }
 .note.just { animation: note-in 0.7s var(--ease); border-color: rgba(156, 74, 29, 0.55); }
 @keyframes note-in {
-  from { opacity: 0; translate: 0 26px; scale: 0.97; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { opacity: 0; translate: 0 26px; scale: var(--in-from, 0.97); rotate: var(--in-rot, 0deg); }
+  to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
 }
 .w-end {
   text-align: center;

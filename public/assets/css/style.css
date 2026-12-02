@@ -2935,3 +2935,67 @@ a[data-href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 @media (prefers-reduced-motion: reduce) {
   .flip-card__shadow { display: none; }
 }
+
+/* ---------------- 路线卡：光斑显色（chroma-grid.js） ---------------- */
+.route-grid {
+  --chroma-x: -9999px;
+  --chroma-y: -9999px;
+  --chroma-power: 0;
+  --chroma-r: 170px;
+}
+
+.route-card .pic { position: relative; }
+
+/* 彩色层默认不参与渲染；没有 hover 的设备连图都不载，省流量 */
+.route-card .pic-color {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.route-grid.chroma-on .pic-color {
+  display: block;
+  opacity: var(--chroma-power);
+  -webkit-mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops, #000 0%, transparent 100%)
+  );
+  mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops, #000 0%, transparent 100%)
+  );
+}
+
+/* 没被光扫到之前是灰的，稍微压暗一点，显色时才亮起来 */
+.route-grid.chroma-on .pic-mono {
+  filter: grayscale(1) brightness(0.82) contrast(1.05);
+}
+
+/* 卡框随光斑亮起一道强调色 */
+.route-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 112, 58, 0.85),
+    inset 0 0 22px -10px rgba(232, 112, 58, 0.7);
+  opacity: 0;
+}
+.route-grid.chroma-on .route-card::after {
+  opacity: calc(var(--chroma-power) * 0.9);
+  -webkit-mask-image: radial-gradient(
+    circle calc(var(--chroma-r) * 0.9) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops, #000 0%, transparent 100%)
+  );
+  mask-image: radial-gradient(
+    circle calc(var(--chroma-r) * 0.9) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    var(--chroma-stops, #000 0%, transparent 100%)
+  );
+}

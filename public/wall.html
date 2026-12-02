@@ -19,7 +19,7 @@
   <meta name="twitter:image" content="https://yanziwangyou.com/assets/img/season-autumn.jpg">
   
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=1039">
+<link rel="stylesheet" href="assets/css/style.css?v=1042">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
   <script src="assets/js/layout.js?v=1025"></script>
 </head>
@@ -109,7 +109,6 @@
 <script src="assets/js/auth.js?v=1029"></script>
 <script src="assets/js/main.js?v=1007"></script>
 <script src="assets/js/hero-title.js?v=3"></script>
-<script src="assets/js/wall-ticket.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -377,81 +376,14 @@
       });
       foot.appendChild(echo);
 
-      /* 明信片：左半是照片 + 作者，右半是可撕的票根，留言写在票根上 */
-      var body = document.createElement("div");
-      body.className = "note-body";
-
-      var pic = document.createElement("div");
-      pic.className = "note-pic";
-      var picImg = document.createElement("img");
-      picImg.src = PICS[Math.abs(hash(m.id)) % PICS.length];
-      picImg.alt = "";
-      picImg.loading = "lazy";
-      picImg.decoding = "async";
-      pic.appendChild(picImg);
-      body.appendChild(pic);
-      body.appendChild(head);
-
-      var stub = document.createElement("div");
-      stub.className = "note-stub";
-      stub.setAttribute("role", "button");
-      stub.setAttribute("tabindex", "0");
-      stub.setAttribute("aria-label", "撕下这张明信片的票根");
-      stub.appendChild(p);
-      stub.appendChild(foot);
-      var tip = document.createElement("span");
-      tip.className = "tt-tip";
-      tip.textContent = "撕开";
-      stub.appendChild(tip);
-
-      el.appendChild(body);
-      el.appendChild(stub);
-
-      /* 打开时每张随机弹一下：起始缩放 0.72~0.96、随机一点点初始角度 */
-      el.style.setProperty("--in-from", (0.72 + Math.random() * 0.24).toFixed(3));
-      el.style.setProperty("--in-rot", ((Math.random() - 0.5) * 6).toFixed(2) + "deg");
-
-      if (window.YzTicket) window.YzTicket.bind(el, m.id);
-
-      /* 之前撕掉的票根，刷新后仍然是撕掉的 */
-      if (tornMap[m.id]) el.setAttribute("data-torn", "");
-
+      el.appendChild(pin); el.appendChild(head); el.appendChild(p); el.appendChild(foot);
       list.appendChild(el);
-      if (window.YzTicket) window.YzTicket.bind(el, m.id);
     });
     if (justId) {
       var first = list.querySelector(".just");
       if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
-
-  /* 明信片配图：按留言 id 稳定挑一张，刷新不会变 */
-  var PICS = [
-    "assets/img/canyon.jpg",
-    "assets/img/route-taishan.jpg",
-    "assets/img/alpine-meadow.jpg",
-    "assets/img/season-autumn.jpg",
-    "assets/img/snow-mountain.jpg",
-    "assets/img/cloud-sea.jpg",
-    "assets/img/route-haba.jpg",
-    "assets/img/starry-sky.jpg"
-  ];
-  function hash(v) {
-    var h = 2166136261;
-    var str = String(v);
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h | 0;
-  }
-
-  /* 撕掉的票根记在本地，刷新后保持撕掉的样子 */
-  var tornMap = (function () {
-    try { return JSON.parse(localStorage.getItem("yz.torn") || "{}"); } catch (e) { return {}; }
-  })();
-  function saveTorn() {
-    try { localStorage.setItem("yz.torn", JSON.stringify(tornMap)); } catch (e) { /* 忽略 */ }
-  }
-  window.YzTornMark = function (id) { tornMap[id] = 1; saveTorn(); };
-  window.YzTornUndo = function (id) { delete tornMap[id]; saveTorn(); };
 
   var flashTimer = null;
   function flash(text) {

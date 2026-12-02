@@ -34,7 +34,7 @@
     draggable: true,
     bounce: 0.4,
     clickKick: true,
-    sweep: true,          /* 指针离开后自动扫过 */
+    sweep: false,         /* 默认关：只有指针在字上才有反应，不自己动 */
     sweepSpeed: 1
   };
 
@@ -334,7 +334,11 @@
         it.ox = it.oy = it.vx = it.vy = 0;
       }
 
-      it.t = this.revealAt(it, mx, my);
+      /* 目标是即时算的，但显示上缓一下，进出都不至于硬跳 */
+      var target = this.revealAt(it, mx, my);
+      it.t += (target - it.t) * (target > it.t ? 0.28 : 0.18);
+      if (it.t < 0.004) it.t = 0;
+      if (it.t > 0.996) it.t = 1;
       if (it.t > activeT) { activeT = it.t; activeIdx = i; }
 
       if (it.ghost > 0) it.ghost = Math.max(0, it.ghost - 0.012);
@@ -507,7 +511,7 @@
         });
       if (n.getAttribute("data-color")) o.color = n.getAttribute("data-color");
       if (n.getAttribute("data-accent")) o.accentColor = n.getAttribute("data-accent");
-      if (n.getAttribute("data-sweep") === "false") o.sweep = false;
+      if (n.getAttribute("data-sweep") === "true") o.sweep = true;
 
       n.__tech = new TechText(n, o);
     });

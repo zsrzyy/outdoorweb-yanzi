@@ -9,7 +9,7 @@
 
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css?v=1017">
-<link rel="stylesheet" href="assets/css/tech-text.css?v=1">
+<link rel="stylesheet" href="assets/css/tech-text.css?v=2">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
   <script src="assets/js/layout.js?v=1025"></script>
 </head>
@@ -25,7 +25,7 @@
     <div class="wrap">
       <div class="en rv">Vector reveal</div>
       <h1 class="rv" style="--d:1">鼠标走过的地方，<br>字会变成<em>线条</em>。</h1>
-      <p class="rv" style="--d:2">光标附近的字母从实心渐变成虚线轮廓，带选择框、尺寸标注和闪动的小方点。可以用手拖着字母玩，松开会弹回去。</p>
+      <p class="rv" style="--d:2">指针移到哪，哪几个字母就从实心渐变成虚线轮廓，带选择框、尺寸标注和闪动的小方点。指针移开就收回。字母可以用手拖着玩，松开会弹回去。</p>
     </div>
   </section>
 
@@ -43,10 +43,10 @@
     </div>
 
     <div class="tt-legend rv" style="--d:1">
-      <span>把指针移到字上</span>
+      <span>把指针移到字上才有反应</span>
       <span>拖动字母，松手回弹</span>
       <span>点一下，邻居会跟着弹</span>
-      <span>指针离开自动扫过</span>
+      <span>指针移开，效果收回</span>
     </div>
 
     <div class="tt-controls rv" style="--d:2">
@@ -104,7 +104,7 @@
 <div id="yz-foot"></div><script>YzLayout.foot();</script>
 
 <script src="assets/js/main.js?v=1007"></script>
-<script src="assets/js/tech-text.js?v=1"></script>
+<script src="assets/js/tech-text.js?v=2"></script>
 <script>
 (function () {
   "use strict";

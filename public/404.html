@@ -21,7 +21,8 @@ body {
   color:transparent; -webkit-text-stroke:1.5px rgba(232,112,58,.55);
   letter-spacing:.05em; user-select:none;
 }
-h1 { font-size:clamp(24px, 4vw, 34px); font-weight:600; margin-top:10px; letter-spacing:.04em; }
+h1 { font-size:clamp(26px, 4vw, 36px); font-weight:600; margin-top:10px; letter-spacing:.04em; }
+h1 em { font-style:normal; color:var(--accent); }
 .sub { color:var(--muted); margin-top:16px; line-height:2; font-size:15px; }
 nav { margin-top:38px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
 nav a {
@@ -36,7 +37,7 @@ nav a:hover { border-color:var(--accent); color:var(--accent); }
 <body>
 <main>
   <p class="code">404</p>
-  <h1>这条小径不在地图上</h1>
+  <h1>这条小径不在<em>地图</em>上</h1>
   <p class="sub">它可能被雪盖住了，或者只存在于某个人的记忆里。<br>先回到营地，再选一条路。</p>
   <nav>
     <a href="/">回首页</a>

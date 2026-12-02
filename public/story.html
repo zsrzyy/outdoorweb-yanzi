@@ -19,9 +19,21 @@
   <meta name="twitter:image" content="https://yanziwangyou.com/assets/img/alpine-meadow.jpg">
   
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=1019">
+<link rel="stylesheet" href="assets/css/style.css?v=1025">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
   <script src="assets/js/layout.js?v=1025"></script>
+<noscript>
+<!-- 没有 JS 时翻不动，就别把文字锁在背面：照片在上，正文跟着排在下面 -->
+<style>
+  .flip-card { aspect-ratio: auto; cursor: default; }
+  .flip-card__shadow, .flip-card__glare, .fc-hint { display: none; }
+  .flip-card__rotor { position: static; transform: none !important; }
+  .flip-card__face { position: static; border-radius: 18px; backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .flip-card__face--front { aspect-ratio: 16 / 10; overflow: hidden; }
+  .flip-card__face--back { transform: none; margin-top: 12px; border: 0; background: none; }
+  .flip-card__face--back .fc-body { position: static; padding: 0; }
+</style>
+</noscript>
 </head>
 <body>
 
@@ -46,57 +58,176 @@
         <article class="era rv">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">远古</div>
-          <h3>起源，为了生存</h3>
-          <p>徒步的本质是「用双脚长距离移动」。它的起源不是运动，而是人类生存的基本技能：迁徙、狩猎、寻找新的家园。</p>
-          <div class="era-img"><img src="assets/img/canyon.jpg" alt="峡谷荒野，远古行旅的地理底色" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="远古：起源，为了生存，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/canyon.jpg" alt="峡谷荒野，远古行旅的地理底色" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">远古</div>
+                  <h3>起源，为了生存</h3>
+                  <p>徒步的本质是「用双脚长距离移动」。它的起源不是运动，而是人类生存的基本技能：迁徙、狩猎、寻找新的家园。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv" style="--d:1">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">古代</div>
-          <h3>道路，与远行</h3>
-          <p>商队、朝圣者与游历者，把长距离行走变成一种传统：丝绸之路上的驼队、进香路上的香客、写下游记的徐霞客。路是人走出来的，也是被人一步步走热的。</p>
-          <div class="era-img"><img src="assets/img/route-taishan.jpg" alt="五台山石刻，古人朝圣的远行地标" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="古代：道路，与远行，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/route-taishan.jpg" alt="五台山石刻，古人朝圣的远行地标" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">古代</div>
+                  <h3>道路，与远行</h3>
+                  <p>商队、朝圣者与游历者，把长距离行走变成一种传统：丝绸之路上的驼队、进香路上的香客、写下游记的徐霞客。路是人走出来的，也是被人一步步走热的。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv" style="--d:1">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">19 至 20 世纪初</div>
-          <h3>萌芽，回到自然</h3>
-          <p>工业革命后城市化加速，人们逐渐脱离自然，「回归自然」的需求催生了徒步的休闲属性，散步与远足第一次成为目的本身。</p>
-          <div class="era-img"><img src="assets/img/img_1.jpg" alt="近代远足者" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="19 至 20 世纪初：萌芽，回到自然，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/img_1.jpg" alt="近代远足者" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">19 至 20 世纪初</div>
+                  <h3>萌芽，回到自然</h3>
+                  <p>工业革命后城市化加速，人们逐渐脱离自然，「回归自然」的需求催生了徒步的休闲属性，散步与远足第一次成为目的本身。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv" style="--d:1">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">20 世纪中后期</div>
-          <h3>装备革命，走向大众</h3>
-          <p>二战后经济复苏，闲暇与假期增多，远足开始走进普通家庭；尼龙面料、防水膜、轻量合金杖相继出现，背包越来越轻，人却越走越远。徒步在这一时期真正走向大众，成为全球性的休闲运动，现代户外品牌也相继诞生。</p>
-          <div class="era-img"><img src="assets/img/gear/backpack.avif" alt="现代户外装备" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="20 世纪中后期：装备革命，走向大众，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/gear/backpack.avif" alt="现代户外装备" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">20 世纪中后期</div>
+                  <h3>装备革命，走向大众</h3>
+                  <p>二战后经济复苏，闲暇与假期增多，远足开始走进普通家庭；尼龙面料、防水膜、轻量合金杖相继出现，背包越来越轻，人却越走越远。徒步在这一时期真正走向大众，成为全球性的休闲运动，现代户外品牌也相继诞生。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">21 世纪初</div>
-          <h3>联网，轻装上路</h3>
-          <p>互联网把散落各处的山友连在一起，攻略、轨迹、装备测评触手可及，组队不再靠口口相传；装备持续轻量化，长距离穿越门槛大降，户外从小众爱好变成生活方式，国内的徒步热也在这一时期兴起。</p>
-          <div class="era-img"><img src="assets/img/img_2.jpg" alt="现代徒步者" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="21 世纪初：联网，轻装上路，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/img_2.jpg" alt="现代徒步者" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">21 世纪初</div>
+                  <h3>联网，轻装上路</h3>
+                  <p>互联网把散落各处的山友连在一起，攻略、轨迹、装备测评触手可及，组队不再靠口口相传；装备持续轻量化，长距离穿越门槛大降，户外从小众爱好变成生活方式，国内的徒步热也在这一时期兴起。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv" style="--d:1">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">今天</div>
-          <h3>专业，也更多元</h3>
-          <p>一部分爱好者追求更高难度的挑战，徒步也衍生出露营、溯溪、越野等多个细分领域，「休闲徒步」与「专业徒步」并行。</p>
-          <div class="era-img"><img src="assets/img/snow-mountain.jpg" alt="雪山脊线，攀登与高难度徒步的当代场景" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="今天：专业，也更多元，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/snow-mountain.jpg" alt="雪山脊线，攀登与高难度徒步的当代场景" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">今天</div>
+                  <h3>专业，也更多元</h3>
+                  <p>一部分爱好者追求更高难度的挑战，徒步也衍生出露营、溯溪、越野等多个细分领域，「休闲徒步」与「专业徒步」并行。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <article class="era rv">
           <span class="dot" aria-hidden="true"></span>
           <div class="period">明天</div>
-          <h3>走路的人，只会更多</h3>
-          <p>城市近郊的步道越修越长，周末进山成了新的休息方式；轻量化装备和智能行程工具，把第一次出发的门槛降到一双鞋。这条时间线，还长着呢。</p>
-          <div class="era-img"><img src="assets/img/alpine-meadow.jpg" alt="走向山野的人们" loading="lazy"></div>
+          <div class="flip-card" data-flip data-tilt="10" data-draggable role="button" tabindex="0"
+               aria-pressed="false" aria-label="明天：走路的人，只会更多，点按或拖动翻面看说明">
+            <span class="flip-card__shadow" aria-hidden="true"></span>
+            <div class="flip-card__rotor">
+              <div class="flip-card__face flip-card__face--front">
+                <img src="assets/img/alpine-meadow.jpg" alt="走向山野的人们" loading="lazy">
+                <span class="fc-hint" aria-hidden="true">翻面</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+              <div class="flip-card__face flip-card__face--back" aria-hidden="true" inert>
+                <div class="fc-body">
+                  <div class="fc-period">明天</div>
+                  <h3>走路的人，只会更多</h3>
+                  <p>城市近郊的步道越修越长，周末进山成了新的休息方式；轻量化装备和智能行程工具，把第一次出发的门槛降到一双鞋。这条时间线，还长着呢。</p>
+                </div>
+                <span class="fc-hint fc-hint--back" aria-hidden="true">翻回</span>
+                <span class="flip-card__glare" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </article>
 
       </div>
@@ -113,6 +244,7 @@
 
 <script src="assets/js/auth.js?v=1029"></script>
 <script src="assets/js/main.js?v=1007"></script>
+<script src="assets/js/flip-card.js?v=2"></script>
 <script src="assets/js/hero-title.js?v=3"></script>
 </body>
 </html>

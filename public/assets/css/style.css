@@ -1321,7 +1321,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 1040px;   /* 换成照片卡之后，列宽要撑开一些，卡片才有存在感 */
   margin: 0 auto;
 }
 
@@ -2756,4 +2756,160 @@ a[data-href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* ---------------- 翻面卡（flip-card.js） ---------------- */
+.flip-card {
+  --fc-radius: 18px;
+  --fc-bg: #121714;
+  --fc-ink: var(--ink);
+  --fc-glare: 0.22;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--fc-radius);
+  outline: none;
+  cursor: pointer;
+  text-align: left;              /* 右对齐的时间线里也不会把背面文字带偏 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+.flip-card[data-draggable] { cursor: grab; }
+.flip-card[data-dragging] { cursor: grabbing; }
+.flip-card:focus-visible { outline: 2px solid rgba(232, 112, 58, 0.6); outline-offset: 5px; }
+
+.flip-card__shadow {
+  position: absolute;
+  inset: 14% 10% -5%;
+  border-radius: var(--fc-radius, 18px);
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(22px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.flip-card__rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flip-card__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--fc-radius);
+  background: var(--fc-bg);
+  color: var(--fc-ink);
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92);
+  -webkit-user-drag: none;
+}
+.flip-card__face--back {
+  transform: rotateY(180deg);
+  border-color: rgba(236, 231, 220, 0.14);
+  background:
+    radial-gradient(130% 100% at 85% 0%, rgba(232, 112, 58, 0.14), transparent 62%),
+    linear-gradient(160deg, #191f1b, #0e1311);
+}
+
+/* 背面正文 */
+.fc-body {
+  position: absolute;
+  inset: 0;
+  padding: clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* 短段落不至于全挤在顶上 */
+  gap: 7px;
+  overflow: hidden;
+}
+.fc-period {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+.fc-body h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(16px, 1.62vw, 21px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.fc-body p {
+  margin: 0;
+  font-size: clamp(12.5px, 1.1vw, 14px);
+  line-height: 1.76;
+  color: rgba(212, 219, 211, 0.8);
+}
+
+/* 正面右下角的翻面提示 */
+.fc-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  background: rgba(10, 14, 12, 0.55);
+  border: 1px solid rgba(236, 231, 220, 0.2);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.fc-hint--back {
+  left: auto;
+  right: 12px;
+  top: 12px;
+  bottom: auto;
+  color: var(--ink-faint);
+  border-color: rgba(236, 231, 220, 0.12);
+  background: transparent;
+}
+
+/* 眩光 */
+.flip-card__glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle farthest-side at var(--fc-gx, 50%) var(--fc-gy, 50%),
+    rgba(255, 255, 255, var(--fc-glare)) 0%,
+    rgba(255, 255, 255, calc(var(--fc-glare) * 0.76)) 12%,
+    rgba(255, 255, 255, calc(var(--fc-glare) * 0.5)) 26%,
+    rgba(255, 255, 255, calc(var(--fc-glare) * 0.28)) 42%,
+    rgba(255, 255, 255, var(--fc-glare) * 0.12) 60%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  opacity: var(--fc-sheen, 0);
+  pointer-events: none;
+}
+
+/* 小屏：卡片长得高一点，正文字号收一档，最长的段落也放得下 */
+@media (max-width: 640px) {
+  .flip-card { aspect-ratio: 3 / 2; }
+  .fc-body { padding: 14px 16px; gap: 5px; }
+  .fc-period { font-size: 9.5px; }
+  .fc-body h3 { font-size: 16px; }
+  .fc-body p { font-size: 11.6px; line-height: 1.62; }
+  .fc-hint { font-size: 10px; padding: 4px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__shadow { display: none; }
 }

@@ -2941,7 +2941,7 @@ a[data-href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   --chroma-x: -9999px;
   --chroma-y: -9999px;
   --chroma-power: 0;
-  --chroma-r: 170px;
+  --chroma-r: 320px;
 }
 
 .route-card .pic { position: relative; }

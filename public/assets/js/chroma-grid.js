@@ -36,10 +36,12 @@
     return;
   }
 
-  var RADIUS = 170;     /* 光斑半径 */
-  var SOFTNESS = 0.6;   /* 边缘柔和度 */
-  var DAMPING = 0.45;   /* 跟随延迟，越小越跟手 */
+  var RADIUS = 320;     /* 光斑半径：铺得开，才不会像个圆盘 */
+  var SOFTNESS = 0.9;   /* 边缘柔和度：0 是硬边圆，1 是一路渐隐到底 */
   var FADE_OUT = 0.6;   /* 离开后的收光时间 */
+
+  /* 位置不做任何缓动：光斑圆心必须严格等于指针位置（差一帧都不行）。
+     只有「亮起 / 收起」的透明度做渐变。 */
 
   /* 由柔和度生成 13 段 alpha 表，边缘是平滑的而不是硬边圆 */
   (function buildStops() {
@@ -58,7 +60,7 @@
   grid.classList.add("chroma-on");
 
   var cards = [].slice.call(grid.querySelectorAll(".route-card"));
-  var state = { x: 0, y: 0, tx: 0, ty: 0, power: 0, target: 0, primed: false };
+  var state = { x: 0, y: 0, power: 0, target: 0 };
   var raf = 0;
   var last = 0;
   var placedAt = 0;
@@ -67,11 +69,19 @@
   function place() {
     var box = grid.getBoundingClientRect();
     for (var i = 0; i < cards.length; i++) {
-      var r = cards[i].getBoundingClientRect();
-      cards[i].style.setProperty("--chroma-ox", (r.left - box.left).toFixed(1) + "px");
-      cards[i].style.setProperty("--chroma-oy", (r.top - box.top).toFixed(1) + "px");
+      /* 用照片那层量：卡片有 1px 边框，用卡片的边会把圆心推偏 1px */
+      var ref = cards[i].querySelector(".pic") || cards[i];
+      var r = ref.getBoundingClientRect();
+      cards[i].style.setProperty("--chroma-ox", (r.left - box.left).toFixed(2) + "px");
+      cards[i].style.setProperty("--chroma-oy", (r.top - box.top).toFixed(2) + "px");
     }
     placedAt = performance.now();
+  }
+
+  /* 指针一动就把圆心钉过去，没有插值、没有延迟 */
+  function syncPointer() {
+    grid.style.setProperty("--chroma-x", state.x.toFixed(2) + "px");
+    grid.style.setProperty("--chroma-y", state.y.toFixed(2) + "px");
   }
 
   function frame(now) {
@@ -79,23 +89,12 @@
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
     last = now;
 
-    var follow = 1 - Math.exp(-dt / Math.max(0.01, DAMPING * 0.32));
-    state.x += (state.tx - state.x) * follow;
-    state.y += (state.ty - state.y) * follow;
-
     var span = state.target > state.power ? 0.1 : Math.max(0.02, FADE_OUT * 0.35);
     state.power += (state.target - state.power) * (1 - Math.exp(-dt / span));
 
-    grid.style.setProperty("--chroma-x", state.x.toFixed(2) + "px");
-    grid.style.setProperty("--chroma-y", state.y.toFixed(2) + "px");
     grid.style.setProperty("--chroma-power", state.power.toFixed(4));
 
-    var settled =
-      Math.abs(state.tx - state.x) < 0.1 &&
-      Math.abs(state.ty - state.y) < 0.1 &&
-      Math.abs(state.target - state.power) < 0.002;
-
-    if (settled) {
+    if (Math.abs(state.target - state.power) < 0.002) {
       state.power = state.target;
       grid.style.setProperty("--chroma-power", state.power.toFixed(4));
       last = 0;
@@ -113,13 +112,9 @@
     if (performance.now() - placedAt > 400) place();
 
     var box = grid.getBoundingClientRect();
-    state.tx = e.clientX - box.left;
-    state.ty = e.clientY - box.top;
-    if (!state.primed || state.power < 0.02) {
-      state.x = state.tx;
-      state.y = state.ty;
-      state.primed = true;
-    }
+    state.x = e.clientX - box.left;
+    state.y = e.clientY - box.top;
+    syncPointer();
     state.target = 1;
     wake();
   }

@@ -2734,3 +2734,26 @@ a[data-ask], [data-ask][role="link"] { cursor: pointer; }
 /* nohover 链接（无 href）：指针与键盘焦点样式 */
 a[data-href] { cursor: pointer; }
 a[data-href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------------- 大标题指针效果（hero-title.js） ---------------- */
+/* 脚本接管后：文字变透明但仍在 DOM 里（可选、可被搜索引擎读），
+   canvas 盖在上面画字。原来由 CSS 决定的字号会被写成内联值，
+   以便窄屏时整体等比缩小。 */
+.yz-hero {
+  position: relative;
+  white-space: nowrap;      /* 断行交给我们自己管，<br> 仍然生效 */
+}
+.yz-hero,
+.yz-hero em,
+.yz-hero strong {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.yz-hero-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

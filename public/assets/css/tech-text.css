@@ -1,0 +1,187 @@
+/* ============================================================
+   燕子户外 · TechText 组件样式
+   只管容器的外框，字形与描边全部在 canvas 里画
+   ============================================================ */
+
+.tech-text {
+  position: relative;
+  display: block;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.tech-text canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 真文本只给读屏和搜索引擎，视觉上完全隐藏 */
+.tech-text .tech-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 演示页：组件舞台 ---------- */
+
+.tt-stage {
+  position: relative;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(232, 112, 58, 0.06), transparent 68%),
+    var(--card);
+  overflow: hidden;
+}
+
+/* 舞台四角的刻度装饰，强化"矢量图"的观感 */
+.tt-stage::before,
+.tt-stage::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(232, 112, 58, 0.4);
+  pointer-events: none;
+}
+.tt-stage::before { left: 14px; top: 14px; border-right: 0; border-bottom: 0; }
+.tt-stage::after { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+
+.tt-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px 22px;
+  margin-top: 22px;
+}
+
+.tt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tt-field .k {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.tt-field .k b {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.tt-field input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tt-field input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) 0 var(--pct, 50%), rgba(236, 231, 220, 0.13) var(--pct, 50%) 100%);
+}
+.tt-field input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(236, 231, 220, 0.13);
+}
+.tt-field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+  transition: background 0.16s, box-shadow 0.16s;
+}
+.tt-field input[type="range"]:hover::-webkit-slider-thumb {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(232, 112, 58, 0.18);
+}
+.tt-field input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--bg);
+}
+
+.tt-chip {
+  align-self: flex-start;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(236, 231, 220, 0.03);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.tt-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+.tt-chip.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(232, 112, 58, 0.1);
+}
+
+.tt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.tt-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  background: var(--accent);
+  border-radius: 1px;
+  vertical-align: 1px;
+}
+
+.tt-note {
+  margin-top: 26px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-faint);
+}
+.tt-note code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(236, 231, 220, 0.06);
+  color: var(--ink-dim);
+  font-size: 11.5px;
+}
+
+@media (max-width: 640px) {
+  .tt-controls { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .tt-stage { padding: 22px 16px; }
+}

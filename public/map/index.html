@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山河舆图 · 燕子户外 · 全国旅游 · 徒步 · 登山智能地图</title>
+<meta name="description" content="燕子户外旗下山河舆图：全国 → 省 → 市三级下钻，城市旅游、徒步路线、爬山登峰三类 AI 攻略，由本地旅游知识库与大模型共同生成。">
+<link rel="canonical" href="https://yanziwangyou.com/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燕子户外">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="山河舆图 · 燕子户外 · 全国旅游 · 徒步 · 登山智能地图">
+<meta property="og:description" content="全国 → 省 → 市三级下钻，城市旅游、徒步路线、爬山登峰三类 AI 攻略，由本地旅游知识库与大模型共同生成。">
+<meta property="og:url" content="https://yanziwangyou.com/map.html">
+<meta property="og:image" content="https://yanziwangyou.com/assets/img/cloud-sea.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="山河舆图 · 燕子户外">
+<meta name="twitter:description" content="全国 → 省 → 市三级下钻的城市旅游、徒步与登山 AI 攻略地图。">
+<meta name="twitter:image" content="https://yanziwangyou.com/assets/img/cloud-sea.jpg">
+<meta name="theme-color" content="#0A0E0C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
+<script>if(location.protocol==="file:"){location.replace("http://localhost:3000/map.html");}</script>
+<base href="/map/">
+<link rel="stylesheet" href="fonts/fonts.css?v=1019">
+<link rel="stylesheet" href="css/style.css?v=1022">
+</head>
+<body>
+
+<div id="map"></div>
+<div class="bg-topo" aria-hidden="true">
+  <svg width="100%" height="100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900">
+    <g fill="none" stroke="#C9BFA8" stroke-width="1" opacity=".04">
+      <path d="M-40 220 C 160 150, 340 260, 560 200 S 920 80, 1150 160 S 1420 120, 1540 80"/>
+      <path d="M-40 170 C 170 100, 350 210, 570 150 S 930 30, 1160 110 S 1430 70, 1550 30"/>
+      <path d="M-40 120 C 180 50, 360 160, 580 100 S 940 -20, 1170 60 S 1440 20, 1560 -20"/>
+    </g>
+  </svg>
+</div>
+
+<header class="brand">
+  <a class="mark" href="/index.html" aria-label="返回燕子户外官网" title="返回燕子户外官网">
+    <svg viewBox="0 0 32 32" fill="none">
+      <path d="M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z" fill="#E8703A"/>
+    </svg>
+  </a>
+  <div class="brand-t">
+    <h1><a href="/index.html" title="返回燕子户外官网">燕子户外</a></h1>
+    <p class="en">YANZI&nbsp;OUTDOOR</p>
+    <p class="sub">山河舆图 · SHANHE TRAVEL ATLAS · 旅游 · 徒步 · 登山 AI 攻略地图</p>
+  </div>
+</header>
+
+<nav class="crumbs" id="crumbs" aria-label="层级导航"></nav>
+
+<a class="home-chip" href="/index.html" title="返回燕子户外官网">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  返回主页
+</a>
+
+<div class="hint" id="hint">点击省份下钻 · Esc 返回上一级 · 点击空白收起详情</div>
+
+<div class="status" id="status"><i class="dot" id="statusDot"></i><span id="statusText">初始化…</span></div>
+
+<aside class="drawer" id="drawer" aria-label="线路详情">
+  <div class="drawer-head">
+    <span class="eyebrow" id="drawerTag">DETAIL</span>
+    <h2 id="drawerTitle">选择省份查看线路详情</h2>
+    <button class="drawer-x" id="drawerClose" aria-label="关闭详情">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="foot-btns">
+      <button id="drawerExport">⤓ 导出攻略</button>
+      <button id="drawerPoster" class="ghost">✦ 生成海报</button>
+    </div>
+    <span>由本地知识库 RAG + 大模型生成 · 仅供参考</span>
+  </div>
+</aside>
+
+<aside class="panel" id="panel" data-topic="tourism">
+  <button class="fold" id="foldBtn" aria-label="折叠面板">▾</button>
+  <div class="panel-head">
+    <div class="region-row">
+      <div class="region">
+        <span class="eyebrow" id="regionLvl">NATIONAL</span>
+        <h2 id="regionName">中国</h2>
+      </div>
+      <span class="season" id="seasonChip" hidden></span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist">
+      <button data-topic="tourism" class="on" role="tab">城市旅游</button>
+      <button data-topic="hiking" role="tab">徒步路线</button>
+      <button data-topic="mountain" role="tab">爬山登峰</button>
+    </div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-foot">
+    <span>由本地知识库 RAG + 大模型生成 · 仅供参考</span>
+    <span id="footEngine">AI</span>
+  </div>
+</aside>
+
+<script src="lib/echarts.min.js?v=1019"></script>
+<script src="js/api.js?v=1019"></script>
+<script src="js/docx.js?v=1028"></script>
+<script src="js/map.js?v=1023"></script>
+<script src="js/panel.js?v=1028"></script>
+<script src="js/poster.js?v=1022"></script>
+</body>
+</html>

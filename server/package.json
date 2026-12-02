@@ -1,0 +1,16 @@
+{
+  "name": "yanzi-outdoor-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "燕子户外 后端：手机号/邮箱验证码登录 + 拼队帖接口",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node tests/sece2e.js && node tests/bfix.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "nodemailer": "^10.2.1"
+  }
+}

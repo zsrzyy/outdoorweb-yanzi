@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>找搭子 · 燕子户外</title>
+<meta name="description" content="一个人不敢走的路，找个搭子一起。发布拼队需求，找到同路线、同节奏的徒步伙伴。">
+  <link rel="canonical" href="https://yanziwangyou.com/buddies.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="燕子户外">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="找搭子 · 燕子户外">
+  <meta property="og:description" content="一个人不敢走的路，找个搭子一起。发布拼队需求，找到同路线、同节奏的徒步伙伴。">
+  <meta property="og:url" content="https://yanziwangyou.com/buddies.html">
+  <meta property="og:image" content="https://yanziwangyou.com/assets/img/cloud-sea.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="找搭子 · 燕子户外">
+  <meta name="twitter:description" content="一个人不敢走的路，找个搭子一起。发布拼队需求，找到同路线、同节奏的徒步伙伴。">
+  <meta name="twitter:image" content="https://yanziwangyou.com/assets/img/cloud-sea.jpg">
+  
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1017">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
+  <script src="assets/js/layout.js?v=1025"></script>
+</head>
+<body class="mates-page">
+
+<div class="sentinel"></div>
+<div id="yz-nav"></div><script>YzLayout.nav();</script>
+
+<main>
+
+  <!-- ================= 头部 ================= -->
+  <section class="m-hero">
+    <span class="m-ghost" aria-hidden="true">搭子</span>
+    <div class="wrap m-hero-inner">
+      <div class="m-hero-copy">
+        <div class="en rv">Find a trailmate</div>
+        <h1 class="rv" style="--d:1">一个人不敢走的路，<br><em>找个搭子</em>一起。</h1>
+        <p class="rv" style="--d:2">发一张拼队帖，写清路线、时间和缺几个人。<br>同频的人会来找你。</p>
+        <a class="m-down rv" style="--d:3" href="#postbar">发一张拼队帖
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="m-hero-side rv" style="--d:3">
+        <div class="m-stat"><span class="m-stat-num" id="mateTotal">0</span><span class="m-stat-unit">张拼队帖<br>正在等人</span></div>
+        <span class="m-sep" aria-hidden="true"></span>
+        <div class="m-stat"><span class="m-stat-num" id="mateRouteTotal">0</span><span class="m-stat-unit">条路线<br>已有人集结</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 发布栏 ================= -->
+  <section class="postbar-sec wrap" id="postbar">
+    <form class="postbar rv" id="mateForm" novalidate>
+      <div class="pb-head">
+        <span class="pb-label">TRAILMATE POST</span>
+        <h3>发一张拼队帖</h3>
+        <span class="pb-cloud" id="cloudState"><i></i>正在连接云端…</span>
+        <span class="pb-stamp" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z" fill="#E8703A"/></svg>
+        </span>
+      </div>
+      <span class="pb-editing" id="pbEditing">正在编辑这张帖子<button type="button" id="pbCancel">取消</button></span>
+      <div class="pb-grid">
+        <div class="pb-field span2">
+          <label for="mRoute">目的地路线 *</label>
+          <input id="mRoute" type="text" maxlength="16" placeholder="例：五台山 · 大朝台" autocomplete="off" list="routeList">
+          <datalist id="routeList">
+            <option value="五台山 · 大朝台"></option>
+            <option value="雨崩"></option>
+            <option value="南太行"></option>
+            <option value="乌孙古道"></option>
+            <option value="腾格里沙漠"></option>
+            <option value="贡嘎西南坡"></option>
+            <option value="泸沽湖环湖"></option>
+            <option value="喀纳斯"></option>
+          </datalist>
+        </div>
+        <div class="pb-field">
+          <label for="mTime">出发时间</label>
+          <input id="mTime" type="text" maxlength="16" placeholder="例：10 月中" autocomplete="off">
+        </div>
+        <div class="pb-field">
+          <label for="mNeed">还缺几人</label>
+          <input id="mNeed" type="number" min="1" max="20" value="2">
+        </div>
+        <div class="pb-field">
+          <label for="mStyle">风格标签</label>
+          <input id="mStyle" type="text" maxlength="20" placeholder="例：慢节奏 · 爱拍照" autocomplete="off">
+        </div>
+        <div class="pb-field span2">
+          <label for="mNote">一句话说明</label>
+          <input id="mNote" type="text" maxlength="120" placeholder="你的节奏、经验、希望找到什么样的搭子" autocomplete="off">
+        </div>
+        <div class="pb-field span2">
+          <label for="mContact">联系方式（可选）</label>
+          <input id="mContact" type="text" maxlength="40" placeholder="微信号（只有报名的人能看到）" autocomplete="off">
+        </div>
+        <div class="pb-submit">
+          <button class="btn btn-primary" type="submit">发出拼队帖</button>
+          <span class="hint" id="mateHint">发布后所有人可见 · 署名用你账号的昵称（右上角头像里可改）· 微信号别写进「想说的话」</span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= 拼队板 ================= -->
+  <section class="m-board wrap">
+    <div class="m-wall-head rv">
+      <h2>等人的帖子<span class="cnt" id="boardCount">0</span></h2>
+      <span class="line" aria-hidden="true"></span>
+      <div class="m-filters" role="group" aria-label="按路线筛选">
+        <button class="f-chip on" data-route="all">全部</button>
+        <!-- 其余 chips 按已有帖子自动生成（B8），由 renderChips() 填充 -->
+      </div>
+    </div>
+
+    <div class="mate-grid" id="mateList" aria-live="polite"></div>
+    <p class="m-empty" id="mateEmpty" style="display:none">这条路线还没有拼队帖，发第一张吧。</p>
+    <div style="text-align:center;margin-top:26px">
+      <button type="button" class="op-btn ghost" id="mateMore" style="display:none">加载更多 ↓</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="yz-foot"></div><script>YzLayout.foot();</script>
+
+<div class="m-toast" id="mateToast" role="status"></div>
+
+<script src="assets/js/auth.js?v=1029"></script>
+<script src="assets/js/main.js?v=1007"></script>
+<script>
+(function () {
+  "use strict";
+  /* ===== 找搭子 · 数据走自己的服务器（/api），登录走全站 YZAuth ===== */
+
+  /* 本页新增组件样式（退出报名态 + 报名名单弹层） */
+  (function injectCss() {
+    var s = document.createElement("style");
+    s.textContent =
+      ".op-btn.join.arm{border-color:#c0392b;color:#ff9d7e;background:transparent}" +
+      ".jf-modal{position:fixed;inset:0;z-index:120;display:none}" +
+      ".jf-modal.on{display:block}" +
+      ".jf-mask{position:absolute;inset:0;background:rgba(4,7,5,.68)}" +
+      ".jf-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,88vw);max-height:76vh;overflow:auto;" +
+      "background:#121A16;border:1px solid rgba(236,231,220,.12);border-radius:20px;padding:26px 24px;color:#ECE7DC}" +
+      ".jf-panel h4{font-family:inherit;font-size:19px;font-weight:800;letter-spacing:.03em;margin:0}" +
+      ".jf-sub{margin:8px 0 16px;font-size:12.5px;color:rgba(236,231,220,.55)}" +
+      ".jf-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}" +
+      ".jf-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;" +
+      "border:1px solid rgba(236,231,220,.09);border-radius:12px;font-size:14px}" +
+      ".jf-list b{font-weight:700;letter-spacing:.04em}" +
+      ".jf-list span{font-size:12px;color:rgba(236,231,220,.5)}" +
+      ".jf-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(236,231,220,.18);" +
+      "background:transparent;color:#ECE7DC;cursor:pointer;font-size:13px}" +
+      ".jf-close:hover{border-color:#E8703A;color:#E8703A}";
+    document.head.appendChild(s);
+  })();
+
+  var list = document.getElementById("mateList");
+  var form = document.getElementById("mateForm");
+  var emptyEl = document.getElementById("mateEmpty");
+  var totalEl = document.getElementById("mateTotal");
+  var boardEl = document.getElementById("boardCount");
+  var toastEl = document.getElementById("mateToast");
+  var stateEl = document.getElementById("cloudState");
+  var moreBtn = document.getElementById("mateMore");
+  var curFilter = "all";
+  /* 只看我的：URL ?mine=1 直达（个人中心「我的拼队帖」跳过来就是开的） */
+  var mineOnly = new URLSearchParams(location.search).get("mine") === "1";
+
+  var posts = [];
+  var online = false;
+  var editing = null; /* { id } */
+  var PAGE_SIZE = 24;
+  var loadedCount = 0;
+  var totalCount = 0;
+
+  function fmtDate(v) {
+    var m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[2] + "-" + m[3];
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return "";
+    return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function setState(mode, text) {
+    stateEl.className = "pb-cloud " + mode;
+    stateEl.innerHTML = "<i></i>" + text;
+  }
+
+  var toastTimer = null;
+  function say(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* 目的地 → 实拍图：发帖时按路线关键词自动匹配背景图 */
+  var ROUTE_IMGS = [
+    ["五台山", "assets/img/route-wutai.png"], ["雨崩", "assets/img/route-yubeng.png"],
+    ["南太行", "assets/img/route-taihang.jpg"], ["乌孙", "assets/img/route-wusun.png"],
+    ["腾格里", "assets/img/route-tengger.jpg"], ["沙漠", "assets/img/route-tengger.jpg"],
+    ["贡嘎", "assets/img/route-gongga.jpg"], ["喀纳斯", "assets/img/route-kanas.jpg"],
+    ["泸沽湖", "assets/img/route-lugu.jpg"], ["哈巴", "assets/img/route-haba.jpg"],
+    ["恩施", "assets/img/route-ensi.jpg"], ["清江", "assets/img/route-ensi.jpg"],
+    ["南极洛", "assets/img/route-nanjiluo.jpg"], ["四姑娘", "assets/img/route-siguniang.jpg"],
+    ["萨武", "assets/img/route-sawu.jpg"], ["勒多曼因", "assets/img/route-leduomanyin.jpg"],
+    ["冈仁波齐", "assets/img/route-kailash.jpg"], ["梅里", "assets/img/route-meili.jpg"],
+    ["华山", "assets/img/route-huashan.jpg"], ["泰山", "assets/img/route-taishan.jpg"],
+    ["武功山", "assets/img/alpine-meadow.jpg"], ["草甸", "assets/img/alpine-meadow.jpg"],
+    ["星空", "assets/img/starry-sky.jpg"], ["银河", "assets/img/starry-sky.jpg"],
+    ["云海", "assets/img/cloud-sea.jpg"], ["湖", "assets/img/lake.webp"],
+    ["峡谷", "assets/img/canyon.jpg"], ["瀑布", "assets/img/waterfall.jpg"],
+    ["古村", "assets/img/ancient-village.jpg"], ["花", "assets/img/rapeseed.jpg"],
+    ["雪山", "assets/img/snow-mountain.jpg"]
+  ];
+  var GENERIC_IMGS = ["assets/img/snow-mountain.jpg", "assets/img/alpine-meadow.jpg", "assets/img/cloud-sea.jpg", "assets/img/starry-sky.jpg"];
+  function imgForRoute(route) {
+    var r = (route || "").trim();
+    if (!r) return GENERIC_IMGS[0];
+    for (var i = 0; i < ROUTE_IMGS.length; i++) {
+      if (r.indexOf(ROUTE_IMGS[i][0]) > -1) return ROUTE_IMGS[i][1];
+    }
+    var h = 0;
+    for (var j = 0; j < r.length; j++) h = (h + r.charCodeAt(j) * (j + 3)) % 997;
+    return GENERIC_IMGS[h % GENERIC_IMGS.length];
+  }
+
+  /* 工具：洗牌 / 随机取 */
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  /* 卡型随机规划：每次刷新都重新掷骰，按 6 格一行随机拼
+     [3+3] / [2+2+2] / [通栏]，保证行行铺满成规整长方形 */
+  var SHAPES3 = ["h-half", "v-tall"];
+  var SHAPES2 = ["v-std", "v-std2", "v-small"];
+  function buildTypes(n) {
+    var types = [], left = n;
+    while (left > 0) {
+      var r = Math.random(), take;
+      if (left === 1) take = 1;
+      else if (left === 2) take = (r < 0.85 ? 2 : 1);
+      else if (left === 4) take = (r < 0.5 ? 2 : 3);
+      else if (left === 5) take = (r < 0.45 ? 2 : 3);
+      else take = (r < 0.42 ? 2 : (r < 0.86 ? 3 : 1));
+      if (take === 1) types.push("h-full");
+      else if (take === 2) { types.push(pick(SHAPES3), pick(SHAPES3)); }
+      else { types.push(pick(SHAPES2), pick(SHAPES2), pick(SHAPES2)); }
+      left -= take;
+    }
+    return types;
+  }
+
+  function load(append) {
+    if (!append) { setState("", "正在连接服务器…"); }
+    var offset = append ? loadedCount : 0;
+    YZAuth.api("/api/posts?offset=" + offset + "&limit=" + PAGE_SIZE + (mineOnly ? "&mine=1" : ""))
+      .then(function (j) {
+        var rows = (j && j.rows) || [];
+        if (!Array.isArray(rows)) throw new Error();
+        posts = append ? posts.concat(rows) : shuffle(rows.slice());
+        loadedCount = posts.length;
+        totalCount = (j && j.total) || rows.length;
+        online = true;
+        setState("on", "已连接服务器 · 登录后可发帖");
+        /* C5：「已有人集结」的路线数按真实数据统计（随加载更多逐步补全） */
+        var routed = {};
+        posts.forEach(function (p) { if ((p.joined || 0) > 0) routed[p.route] = 1; });
+        var rtEl = document.getElementById("mateRouteTotal");
+        if (rtEl) rtEl.textContent = Object.keys(routed).length;
+        renderChips();
+        render();
+      })
+      .catch(function () {
+        if (append) { say("网络错误，稍后再试"); return; }
+        online = false;
+        posts = [];
+        setState("off", "服务器未连接 · 请运行 server 或等正式上线");
+        totalEl.textContent = "0";
+        boardEl.textContent = "0";
+        var rtEl = document.getElementById("mateRouteTotal");
+        if (rtEl) rtEl.textContent = "0";
+        emptyEl.textContent = "暂时连不上服务器，请稍后再试。";
+        emptyEl.style.display = "block";
+        list.innerHTML = "";
+      });
+  }
+
+  moreBtn.addEventListener("click", function () { load(true); });
+
+  /* 筛选 chips 按已有帖子自动生成（B8）：出现过的路线才有按钮，再多给一个搜索框兜底 */
+  var BUCKETS = ["五台山", "雨崩", "南太行", "乌孙", "腾格里", "贡嘎", "四姑娘", "哈巴", "喀纳斯",
+                 "泸沽湖", "武功山", "南极洛", "奥太娜", "萨武", "勒多曼因", "梅里", "冈仁波齐",
+                 "恩施", "清江", "华山", "泰山"];
+  function renderChips() {
+    var box = document.querySelector(".m-filters");
+    if (!box) return;
+    var found = [];
+    posts.forEach(function (p) {
+      var r = p.route || "";
+      BUCKETS.forEach(function (b) {
+        if (r.indexOf(b) > -1 && found.indexOf(b) < 0) found.push(b);
+      });
+    });
+    found = found.slice(0, 12); /* 上限 12：8 条种子路线全露出，帖子流 shuffle 也不会随机丢 chip */
+    if (curFilter !== "all" && found.indexOf(curFilter) < 0) curFilter = "all";
+    var html = '<button class="f-chip f-mine' + (mineOnly ? " on" : "") + '" id="mateMine" title="只显示你发的拼队帖">只看我的</button>' +
+      '<button class="f-chip on" data-route="all">全部</button>' +
+      found.map(function (b) {
+        return '<button class="f-chip" data-route="' + b + '">' + b + '</button>';
+      }).join("") +
+      '<input class="f-search" id="mateSearch" type="search" maxlength="20" placeholder="搜路线…" aria-label="搜索路线">';
+    box.innerHTML = html;
+    bindChips();
+    syncChipActive();
+  }
+  var searchQ = "";
+  /* 只看我的：服务端 mine=1 筛选，未登录先弹登录框 */
+  function setMine(v) {
+    mineOnly = v;
+    try { history.replaceState(null, "", location.pathname + (v ? "?mine=1" : "")); } catch (e) {}
+    load();
+  }
+  function bindChips() {
+    document.querySelectorAll(".m-filters .f-chip[data-route]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        curFilter = chip.dataset.route;
+        syncChipActive();
+        render();
+      });
+    });
+    var mc = document.getElementById("mateMine");
+    if (mc) mc.addEventListener("click", function () {
+      if (!YZAuth.user) { YZAuth.requireLogin(function () { setMine(true); }); return; }
+      setMine(!mineOnly);
+    });
+    var si = document.getElementById("mateSearch");
+    if (si) {
+      si.addEventListener("input", function () {
+        searchQ = si.value.trim();
+        render();
+      });
+    }
+  }
+  function syncChipActive() {
+    document.querySelectorAll(".m-filters .f-chip[data-route]").forEach(function (c) {
+      c.classList.toggle("on", c.dataset.route === curFilter);
+    });
+    var mc = document.getElementById("mateMine");
+    if (mc) mc.classList.toggle("on", mineOnly);
+  }
+
+  function render() {
+    var q = searchQ.toLowerCase();
+    var shown = posts.filter(function (m) {
+      if (curFilter !== "all" && (m.route || "").indexOf(curFilter) < 0) return false;
+      if (q && ((m.route || "") + " " + (m.note || "") + " " + (m.nick || "")).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var types = buildTypes(shown.length);
+    totalEl.textContent = totalCount || posts.length;
+    boardEl.textContent = shown.length;
+    emptyEl.style.display = shown.length ? "none" : "block";
+    emptyEl.textContent = searchQ ? "没搜到相关帖子，换个词试试。"
+      : (mineOnly && !posts.length ? "你还没发过拼队帖，点右上角「发拼队」开一张。"
+      : "这条路线还没有拼队帖，发第一张吧。");
+    list.innerHTML = "";
+    moreBtn.style.display = (online && loadedCount < totalCount) ? "inline-flex" : "none";
+    var PINS = ["#E8703A", "#9FC3AB", "#E89B72", "#ECE7DC", "#D6B98C"];
+
+    shown.forEach(function (m, i) {
+      var full = m.joined >= m.need;
+      var el = document.createElement("article");
+      var t = types[i] || "v-std";
+      el.className = "mate-card " + t;
+      if ((t === "h-half" || t === "h-full") && Math.random() < 0.5) el.classList.add("flip");
+      el.style.setProperty("--pin", PINS[i % PINS.length]);
+      el.style.setProperty("--i", Math.min(i, 5));
+
+      var imgSrc = m.img || imgForRoute(m.route);
+      if (imgSrc) {
+        var pic = document.createElement("div");
+        pic.className = "pic";
+        var img = document.createElement("img");
+        img.src = imgSrc; img.alt = m.route; img.loading = "lazy";
+        pic.appendChild(img);
+        var routeTag = document.createElement("span");
+        routeTag.className = "pic-tag";
+        routeTag.textContent = m.when || "时间另定";
+        pic.appendChild(routeTag);
+        el.appendChild(pic);
+      }
+
+      var body = document.createElement("div");
+      body.className = "body";
+
+      var head = document.createElement("div");
+      head.className = "who";
+      var ava = document.createElement("span");
+      ava.className = "ava";
+      ava.textContent = (m.nick || "燕").trim().charAt(0).toUpperCase();
+      var meta = document.createElement("span");
+      meta.className = "who-meta";
+      var b = document.createElement("b");
+      b.textContent = m.nick || "无名旅人";
+      var t = document.createElement("time");
+      t.textContent = fmtDate(m.time);
+      meta.appendChild(b); meta.appendChild(t);
+      head.appendChild(ava); head.appendChild(meta);
+      if (m.mine) {
+        var tag = document.createElement("em");
+        tag.className = "mine";
+        tag.textContent = "我的";
+        head.appendChild(tag);
+      }
+      body.appendChild(head);
+
+      var h3 = document.createElement("h3");
+      h3.textContent = m.route;
+      body.appendChild(h3);
+
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      if (m.when) { var wc = document.createElement("span"); wc.textContent = m.when; chips.appendChild(wc); }
+      (m.style || "").split(/[,，·、\s]+/).forEach(function (sg) {
+        if (!sg) return;
+        var c = document.createElement("span");
+        c.textContent = sg;
+        chips.appendChild(c);
+      });
+      if (chips.children.length) body.appendChild(chips);
+
+      if (m.note) {
+        var p = document.createElement("p");
+        p.textContent = m.note;
+        body.appendChild(p);
+      }
+
+      var foot = document.createElement("div");
+      foot.className = "foot";
+
+      var slots = document.createElement("div");
+      slots.className = "slots";
+      for (var k = 0; k < m.need; k++) {
+        var dot = document.createElement("i");
+        if (k < m.joined) dot.className = "on";
+        slots.appendChild(dot);
+      }
+      var slotTxt = document.createElement("span");
+      slotTxt.textContent = full ? "已满员" : "还差 " + (m.need - m.joined) + " 人";
+      slots.appendChild(slotTxt);
+      foot.appendChild(slots);
+
+      var ops = document.createElement("div");
+      ops.className = "ops";
+
+      if (m.mine) {
+        var ro = document.createElement("button");
+        ro.type = "button";
+        ro.className = "op-btn ghost";
+        ro.textContent = "名单 " + (m.joined || 0);
+        ro.title = "查看谁报了名";
+        ro.addEventListener("click", function () { showJoins(m); });
+        ops.appendChild(ro);
+
+        var ed = document.createElement("button");
+        ed.type = "button";
+        ed.className = "op-btn ghost";
+        ed.textContent = "编辑";
+        ed.addEventListener("click", function () { startEdit(m); });
+        ops.appendChild(ed);
+
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "op-btn ghost danger";
+        del.textContent = "删除";
+        del.addEventListener("click", function () {
+          if (!del.classList.contains("arm")) {
+            del.classList.add("arm");
+            del.textContent = "确认删除？";
+            setTimeout(function () { del.classList.remove("arm"); del.textContent = "删除"; }, 3000);
+            return;
+          }
+          deletePost(m, del);
+        });
+        ops.appendChild(del);
+      }
+
+      if (!m.mine) {
+        var ct = document.createElement("button");
+        ct.type = "button";
+        ct.className = "op-btn ghost";
+        ct.textContent = "私信 TA";
+        ct.addEventListener("click", function () {
+          YZAuth.requireLogin(function () { YZAuth.openChat(m.userId, m.nick); });
+        });
+        ops.appendChild(ct);
+      }
+
+      if (!m.mine) {
+        var joinBtn = document.createElement("button");
+        joinBtn.type = "button";
+        if (m.joinedByMe) {
+          /* 已报名 → 可退出（B1），两步确认防误触 */
+          joinBtn.className = "op-btn join done";
+          joinBtn.textContent = "已报名 · 退出";
+          joinBtn.addEventListener("click", function () {
+            if (!joinBtn.classList.contains("arm")) {
+              joinBtn.classList.add("arm");
+              joinBtn.textContent = "再点一次确认退出";
+              setTimeout(function () {
+                joinBtn.classList.remove("arm");
+                joinBtn.textContent = "已报名 · 退出";
+              }, 3000);
+              return;
+            }
+            unjoinPost(m);
+          });
+        } else if (full) {
+          joinBtn.className = "op-btn join done";
+          joinBtn.textContent = "满员了";
+          joinBtn.disabled = true;
+        } else {
+          joinBtn.className = "op-btn join";
+          joinBtn.textContent = "我要加入";
+          joinBtn.addEventListener("click", function () {
+            joinBtn.classList.add("pop");
+            joinPost(m);
+          });
+        }
+        ops.appendChild(joinBtn);
+      }
+
+      foot.appendChild(ops);
+      body.appendChild(foot);
+      el.appendChild(body);
+      list.appendChild(el);
+    });
+  }
+
+  /* 联系方式改为私信沟通（联系方式仍存库，帖主可在私信里自行交换） */
+
+  /* 报名：需要登录 */
+  function joinPost(m) {
+    YZAuth.requireLogin(function () {
+      YZAuth.api("/api/posts/" + m.id + "/join", { method: "POST" })
+        .then(function (res) {
+          if (res.error) { say(res.error); load(); return; }
+          say("已报名「" + m.route + "」，可以在私信里联系 TA");
+          load();
+        })
+        .catch(function () { say("网络错误，稍后再试"); });
+    });
+  }
+
+  /* 退出报名（B1） */
+  function unjoinPost(m) {
+    YZAuth.api("/api/posts/" + m.id + "/join", { method: "DELETE" })
+      .then(function (res) {
+        if (res.error) { say(res.error); return; }
+        say("已退出「" + m.route + "」的报名");
+        load();
+      })
+      .catch(function () { say("网络错误，稍后再试"); });
+  }
+
+  /* 报名名单（B2）：帖主专用弹层 */
+  function showJoins(m) {
+    YZAuth.requireLogin(function () {
+      YZAuth.api("/api/posts/" + m.id + "/joins")
+        .then(function (r) {
+          if (r.error) { say(r.error); return; }
+          openJoinModal(m, r.rows || [], r.total || 0);
+        })
+        .catch(function () { say("网络错误，稍后再试"); });
+    });
+  }
+
+  function openJoinModal(m, rows, total) {
+    var old = document.querySelector(".jf-modal");
+    if (old) old.remove();
+    var wrap = document.createElement("div");
+    wrap.className = "jf-modal on";
+    var items = rows.length
+      ? '<ul class="jf-list">' + rows.map(function (r) {
+          var d = String(r.time || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+          var ds = d ? d[2] + "-" + d[3] : "";
+          return "<li><b>" + r.phone + "</b><span>" + ds + " 报名</span></li>";
+        }).join("") + "</ul>"
+      : '<p class="jf-sub" style="margin-top:0">还没有人报名，在群里吆喝一嗓子？</p>';
+    wrap.innerHTML =
+      '<div class="jf-mask"></div>' +
+      '<div class="jf-panel" role="dialog" aria-modal="true" aria-label="报名名单">' +
+      '  <button type="button" class="jf-close" aria-label="关闭">✕</button>' +
+      "  <h4>「" + m.route + "」报名名单</h4>" +
+      '  <p class="jf-sub">共 ' + total + ' 人 · 报名后可互看联系方式 · 出发前请自行核实</p>' +
+      items +
+      "</div>";
+    document.body.appendChild(wrap);
+    document.body.style.overflow = "hidden";
+    function close() {
+      wrap.classList.remove("on");
+      document.body.style.overflow = "";
+      setTimeout(function () { wrap.remove(); }, 200);
+    }
+    wrap.querySelector(".jf-mask").addEventListener("click", close);
+    wrap.querySelector(".jf-close").addEventListener("click", close);
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); }
+    });
+  }
+
+  /* 删除自己的帖子 */
+  function deletePost(m, btn) {
+    btn.disabled = true;
+    YZAuth.api("/api/posts/" + m.id, { method: "DELETE" })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.error) { say(res.error); return; }
+        if (editing && editing.id === m.id) endEdit();
+        say("帖子已删除");
+        load();
+      })
+      .catch(function () { btn.disabled = false; say("网络错误，稍后再试"); });
+  }
+
+  /* ===== 编辑自己的帖子 ===== */
+  var pbEditing = document.getElementById("pbEditing");
+  var pbCancel = document.getElementById("pbCancel");
+  var submitBtn = form.querySelector(".btn-primary");
+
+  function startEdit(m) {
+    editing = { id: m.id, oldRoute: m.route, img: m.img };
+    document.getElementById("mRoute").value = m.route || "";
+    document.getElementById("mTime").value = m.when || "";
+    document.getElementById("mNeed").value = m.need || 2;
+    document.getElementById("mStyle").value = m.style || "";
+    document.getElementById("mNote").value = m.note || "";
+    document.getElementById("mContact").value = m.contact || "";
+    pbEditing.classList.add("show");
+    submitBtn.textContent = "保存修改";
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+    document.getElementById("mRoute").focus();
+  }
+
+  function endEdit() {
+    editing = null;
+    pbEditing.classList.remove("show");
+    submitBtn.textContent = "发出拼队帖";
+  }
+
+  pbCancel.addEventListener("click", endEdit);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var route = document.getElementById("mRoute").value.trim();
+    var when = document.getElementById("mTime").value.trim();
+    var need = Math.max(1, Math.min(20, parseInt(document.getElementById("mNeed").value, 10) || 2));
+    var style = document.getElementById("mStyle").value.trim();
+    var note = document.getElementById("mNote").value.trim();
+    var contact = document.getElementById("mContact").value.trim();
+    if (!route) { say("先写目的地路线"); document.getElementById("mRoute").focus(); return; }
+
+    var payload = { route: route, when: when, need: need, style: style, note: note, contact: contact, img: imgForRoute(route) };
+
+    /* 未登录 → 弹登录框，登录成功自动继续发帖 */
+    if (!online) { say("服务器未连接，稍后再试"); return; }
+
+    var send = function () {
+      submitBtn.disabled = true;
+      var req = editing
+        ? YZAuth.api("/api/posts/" + editing.id, { method: "PUT", body: JSON.stringify(payload) })
+        : YZAuth.api("/api/posts", { method: "POST", body: JSON.stringify(payload) });
+      req.then(function (res) {
+        submitBtn.disabled = false;
+        if (res.error) { say(res.error); return; }
+        var wasEditing = !!editing; /* endEdit 会清空 editing，先记下来 */
+        endEdit();
+        form.reset();
+        document.getElementById("mNeed").value = 2;
+        load();
+        say(wasEditing ? "修改已保存" : "拼队帖已发出，所有人都能看到");
+        list.scrollIntoView({ behavior: "smooth", block: "start" });
+      }).catch(function () { submitBtn.disabled = false; say("网络错误，稍后再试"); });
+    };
+
+    if (editing) { send(); return; }
+    YZAuth.requireLogin(send);
+  });
+
+  load();
+  YZAuth.ready.then(load); /* 登录态就绪后刷新归属标记 */
+})();
+
+</script>
+</body>
+</html>

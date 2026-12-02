@@ -1,0 +1,7 @@
+# 敏感与运行时文件，禁止提交
+config.json
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+*.log

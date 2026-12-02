@@ -1,0 +1,14 @@
+# 燕子户外 · Yanzi Outdoor
+# 如需投放正式域名，把下面 Sitemap 里的 yanziwangyou.com 换成实际域名即可。
+
+User-agent: *
+Allow: /
+Disallow: /agent/
+Disallow: /server/
+Disallow: /api/
+Disallow: /map-api/
+
+# AI 助手的 iframe 内部页面无独立收录价值，父页 /agent.html 已覆盖
+Disallow: /agent/index.html
+
+Sitemap: https://yanziwangyou.com/sitemap.xml

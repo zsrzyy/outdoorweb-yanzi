@@ -1,0 +1,21 @@
+{
+  "port": 3000,
+  "tokenDays": 7,
+  "smsProvider": "console",
+  "aliyun": {
+    "accessKeyId": "",
+    "accessKeySecret": "",
+    "signName": "燕子户外",
+    "templateCode": ""
+  },
+  "email": {
+    "provider": "console",
+    "host": "smtp.qq.com",
+    "port": 465,
+    "secure": true,
+    "user": "",
+    "pass": "",
+    "fromName": "燕子户外"
+  },
+  "_note": "本文件只存非敏感配置。密钥（YZ_JWT_SECRET / YZ_PROXY_SECRET / DEEPSEEK_KEY / 邮箱授权码）请放 server/.env 或部署环境变量，模板见 .env.example。"
+}

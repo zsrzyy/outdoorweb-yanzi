@@ -1,0 +1,55 @@
+# 依赖与运行时
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# 数据库
+*.db
+*.db-shm
+*.db-wal
+
+# ---------- 密钥与私有配置 ----------
+# 后端
+server/config.json
+server/.env
+server/.env.*
+server/*.pem
+
+# 智能体代理（本地使用）
+agent/config.txt
+agent/*_key.txt
+agent/*key*.txt
+agent/*.off
+agent/*.off-*
+agent/*.bak
+agent/*.secret*
+agent/proxy_secret.txt
+agent/juhe_key.txt
+agent/qweather_key.txt
+
+# 密钥的临时备份：任何含 env / cfg 的备份副本
+_bak-env-*
+_bak-cfg-*
+*.env.bak*
+*.env.old
+
+# ---------- 本地数据与备份 ----------
+# 回滚点 / 删除前备份，不进仓库
+_anchor/
+
+# 助手本地工作数据
+.workbuddy/
+
+# 运行时缓存
+.rt.json
+server/map/cache/
+agent/.price_cache.json
+agent/.ticket_cache.json
+agent/.stations.json
+agent/trace.jsonl
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini

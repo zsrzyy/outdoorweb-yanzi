@@ -1,0 +1,31 @@
+# 敏感信息：API Key（本地使用，勿提交）
+config.txt
+juhe_key.txt
+qweather_key.txt
+# 密钥的改名副本 / 备份：.off、.off-20261023、.bak 等后缀都算
+*.off
+*.off-*
+*.bak
+*.secret*
+*_key.txt
+*key*.txt
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 运行日志
+proxy_out.log
+proxy_err.log
+*.log
+
+# 评测与运行轨迹
+trace.jsonl
+.stations.json
+
+# 本地线路库（缓存，可重新生成，不要提交）
+.ticket_cache.json
+.ticket_cache.json.tmp
+.price_cache.json
+.price_cache.json.tmp
+kb_routes.json.corrupt-*

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言墙 · 燕子户外</title>
+<meta name="description" content="在留言墙上，说说你最近一次走进山野的故事。">
+  <link rel="canonical" href="https://yanziwangyou.com/wall.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="燕子户外">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="留言墙 · 燕子户外">
+  <meta property="og:description" content="在留言墙上，说说你最近一次走进山野的故事。">
+  <meta property="og:url" content="https://yanziwangyou.com/wall.html">
+  <meta property="og:image" content="https://yanziwangyou.com/assets/img/season-autumn.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="留言墙 · 燕子户外">
+  <meta name="twitter:description" content="在留言墙上，说说你最近一次走进山野的故事。">
+  <meta name="twitter:image" content="https://yanziwangyou.com/assets/img/season-autumn.jpg">
+  
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=1017">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
+  <script src="assets/js/layout.js?v=1025"></script>
+</head>
+<body class="wall-page">
+
+<div class="sentinel"></div>
+<div id="yz-nav"></div><script>YzLayout.nav();</script>
+
+<main>
+
+  <!-- ================= 头部 ================= -->
+  <section class="w-hero">
+    <span class="w-ghost" aria-hidden="true">留言</span>
+    <div class="wrap w-hero-inner">
+      <div class="w-hero-copy">
+        <div class="en rv">Messages from the trail</div>
+        <h1 class="rv" style="--d:1">山里的风，<br>也带到<em>这里</em>来。</h1>
+        <p class="rv" style="--d:2">一句路线提醒、一张装备心得，<br>或者只是那天在垭口看到的好天气。</p>
+        <a class="w-down rv" style="--d:3" href="#wallList">看墙上的风
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="w-flock rv" style="--d:3" aria-hidden="true">
+        <div class="f-note" style="--r:-6deg;--fd:0s;--fx:6%;--fy:0">
+          <i class="pin"></i><b>山里的信</b><p>把烦恼说给垭口的风听。</p>
+        </div>
+        <div class="f-note" style="--r:4deg;--fd:1.4s;--fx:52%;--fy:38%">
+          <i class="pin"></i><b>同行者说</b><p>好的搭子比好天气难得。</p>
+        </div>
+        <div class="f-note" style="--r:-2.5deg;--fd:2.6s;--fx:18%;--fy:66%">
+          <i class="pin"></i><b>出发前夜</b><p>背包已收好，只欠一个周末。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 留言板 ================= -->
+  <section class="w-board wrap">
+
+    <!-- 便签台：横排居中 -->
+    <form class="postcard rv" id="wallForm" novalidate>
+      <div class="pc-head">
+        <span class="pc-label">STICKY NOTE</span>
+        <h3>贴一张<br>便签</h3>
+      </div>
+
+      <div class="pc-main">
+        <div class="pc-field pc-nick">
+          <label>落款</label>
+          <div class="pc-nick-name" id="nickShow">登录后用你的昵称</div>
+        </div>
+
+        <div class="pc-field pc-text">
+          <label for="content">想说的话</label>
+          <textarea id="content" name="content" maxlength="300" rows="3" placeholder="最近一次上山，你看到了什么"></textarea>
+        </div>
+      </div>
+
+      <div class="pc-actions">
+        <span class="pc-count" id="wallCount">0 / 300</span>
+        <button class="btn btn-primary" type="submit">贴上便签</button>
+        <span class="hint" id="wallHint">按 Ctrl + Enter 直接贴上</span>
+      </div>
+    </form>
+    <p class="w-privacy rv" style="--d:1">留言需登录后贴出，保存在服务器上，墙前所有人可见。</p>
+
+    <!-- 便签墙 -->
+    <div class="w-wall">
+      <div class="w-wall-head rv">
+        <h2>墙上的风<span class="cnt" id="wallTotal">0</span></h2>
+        <span class="line" aria-hidden="true"></span>
+        <button type="button" class="w-mine-toggle" id="wallMine" title="只显示你贴的便签">只看我的</button>
+      </div>
+      <div class="wall-grid" id="wallList" aria-live="polite"></div>
+      <div style="text-align:center;margin-top:22px">
+        <button type="button" class="op-btn ghost" id="wallMore" style="display:none">加载更多 ↓</button>
+      </div>
+      <p class="w-end rv">风到这里，就停了。</p>
+    </div>
+
+  </section>
+
+</main>
+
+<div id="yz-foot"></div><script>YzLayout.foot();</script>
+
+<script src="assets/js/auth.js?v=1029"></script>
+<script src="assets/js/main.js?v=1007"></script>
+<script>
+(function () {
+  "use strict";
+  var EKEY = "yanzi-wall-echo";  /* 我点过回声的留言 {id:1}，只存"我自己点没点"，计数以服务器为准（B6） */
+  var list = document.getElementById("wallList");
+  var form = document.getElementById("wallForm");
+  var nickShow = document.getElementById("nickShow");
+  var textEl = document.getElementById("content");
+  var hintEl = document.getElementById("wallHint");
+  var countEl = document.getElementById("wallCount");
+  var totalEl = document.getElementById("wallTotal");
+  var moreBtn = document.getElementById("wallMore");
+  var mineBtn = document.getElementById("wallMine");
+  /* 只看我的：URL ?mine=1 直达（个人中心「我的便签」跳过来就是开的） */
+  var mineOnly = new URLSearchParams(location.search).get("mine") === "1";
+
+  /* 本页样式（落款展示 + 举报按钮 + 加载更多 + 只看我的） */
+  (function injectCss() {
+    var s = document.createElement("style");
+    s.textContent =
+      "/* 色系说明：便签(.note)是浅色纸片，文字用深墨 #2A2F25；落款(.pc-nick-name)与「只看我的」按钮位于深色表单卡(.postcard)上，必须用浅色系 —— 原深墨 #2A2F25 落在深底上对比度仅 1.29:1，几乎不可见。 */" +
+      ".pc-nick-name{display:flex;align-items:center;height:100%;min-height:42px;font-weight:700;letter-spacing:.04em;color:#E7E2D6;opacity:.92}" +
+      ".note .report{margin-left:auto;border:none;background:none;cursor:pointer;font-size:11px;color:rgba(42,47,37,.78);letter-spacing:.06em;padding:4px 2px}" +
+      ".note .report:hover{color:#9C4A1D}" +
+      ".note .foot{display:flex;align-items:center;gap:10px}" +
+      ".w-mine-toggle{flex-shrink:0;margin-left:14px;border:1px solid rgba(231,226,214,.34);background:none;border-radius:999px;padding:5px 14px;font-size:12.5px;letter-spacing:.05em;color:#B9BDB4;cursor:pointer;transition:all .2s}" +
+      ".w-mine-toggle:hover{border-color:#E8703A;color:#F0A882}" +
+      ".w-mine-toggle.on{background:#E8703A;border-color:#E8703A;color:#160D07}";
+    document.head.appendChild(s);
+  })();
+
+  /* 设备标识：回声去重用（同一设备同一留言只算一次） */
+  var DEVICE = (function () {
+    try {
+      var d = localStorage.getItem("yanzi-device");
+      if (!d) { d = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("yanzi-device", d); }
+      return d;
+    } catch (e) { return "anon" + Math.random().toString(36).slice(2, 12); }
+  })();
+
+  /* 离线兜底：服务器连不上时展示的站方示范内容（在线时由服务器返回同样的站方数据） */
+  var seeds = [
+    { id: "s1", nick: "垭口的风", text: "上周走了五台山北台，风大到说话要喊，但云在脚下翻的时候，一切都值了。", time: "2026-09-14" },
+    { id: "s2", nick: "半两", text: "提醒大家：南极洛最近下午两点后基本必起云，想拍湖要赶早。", time: "2026-09-21" },
+    { id: "s3", nick: "Momo走山", text: "第一次重装选了奥太娜，向导说我是他带过话最多的队员，登顶那一刻全忘了。", time: "2026-09-28" },
+    { id: "s4", nick: "阿柴", text: "贡嘎那晚的银河是横着的，躺在帐篷外面看了半小时，脖子酸也不舍得进帐篷。", time: "2026-09-30" },
+    { id: "s5", nick: "Lynn", text: "求问哈巴雪山十月下旬雪况如何？想冲第一次雪山，装备够不够心里没底。", time: "2026-10-01" },
+    { id: "s6", nick: "老树", text: "环泸沽湖别赶路，下午的光落在水上，走三步就想停下拍一张。", time: "2026-09-19" }
+  ];
+
+  var serverMsgs = [];
+  var online = false;
+  var PAGE_SIZE = 40;
+  var loadedCount = 0;
+  var totalCount = 0;
+  var realTotal = null;
+
+  function loadEcho() {
+    try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveEcho(map) {
+    try { localStorage.setItem(EKEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function fmtDate(v) {
+    var m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[1] + "-" + m[2] + "-" + m[3] : String(v || "");
+  }
+
+  function load(justId, append) {
+    var offset = append ? loadedCount : 0;
+    YZAuth.api("/api/messages?offset=" + offset + "&limit=" + PAGE_SIZE + (mineOnly ? "&mine=1" : ""))
+      .then(function (j) {
+        var rows = (j && j.rows) || [];
+        if (!Array.isArray(rows)) throw new Error();
+        serverMsgs = append ? serverMsgs.concat(rows) : rows;
+        loadedCount = serverMsgs.length;
+        totalCount = (j && j.total) || rows.length;
+        realTotal = (typeof (j && j.realTotal) === "number") ? j.realTotal : null; /* 真人留言数（C7） */
+        online = true;
+        render(justId || null);
+      })
+      .catch(function () {
+        if (append) { flash("网络错误，稍后再试"); return; }
+        online = false;
+        serverMsgs = [];
+        render();
+        flash("暂时连不上服务器，示范留言照常可看");
+      });
+  }
+
+  moreBtn.addEventListener("click", function () { load(null, true); });
+
+  /* 只看我的：服务端筛选，未登录先弹登录框 */
+  function setMine(v) {
+    mineOnly = v;
+    try { history.replaceState(null, "", location.pathname + (v ? "?mine=1" : "")); } catch (e) {}
+    mineBtn.classList.toggle("on", v);
+    load();
+  }
+  mineBtn.addEventListener("click", function () {
+    if (!YZAuth.user) { YZAuth.requireLogin(function () { setMine(true); }); return; }
+    setMine(!mineOnly);
+  });
+  mineBtn.classList.toggle("on", mineOnly);
+
+  /* 便签纸色板：低饱和 · 贴近网站配色（米白/灰绿/沙金/杏橙/亚麻/雾绿） */
+  var PAPERS = ["#ECE7DC", "#9FC3AB", "#D6B98C", "#E3A983", "#CBC9B6", "#ADBFA9"];
+
+  /* 基于 id 的稳定伪随机（FNV-1a）：每张便签歪得不一样，但刷新后不变 */
+  function jitter(id, salt, min, max) {
+    var s = String(id) + ":" + salt, h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return min + ((h >>> 0) / 4294967295) * (max - min);
+  }
+
+  function render(justId) {
+    var src = online ? serverMsgs : serverMsgs.concat(seeds);
+    var items = src.map(function (m) {
+      return { id: m.id, nick: m.nick, text: m.text, time: fmtDate(m.time), echo: m.echo || 0, mine: !!m.mine, real: m.userId != null };
+    });
+    var echoes = loadEcho();
+    totalEl.textContent = online ? (realTotal != null ? realTotal : totalCount) : items.length; /* 在线只数真人留言，站方示例不计入（C7） */
+    moreBtn.style.display = (online && loadedCount < totalCount) ? "inline-flex" : "none";
+    list.innerHTML = "";
+    if (online && mineOnly && !items.length) {
+      list.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888780;font-size:14px;padding:42px 0">你还没贴过便签，上面写一张贴吧。</p>';
+    }
+    items.forEach(function (m, i) {
+      var el = document.createElement("article");
+      el.className = "note" + (m.id === justId ? " just" : "");
+      el.style.setProperty("--d", i % 6);
+      el.style.setProperty("--paper", PAPERS[i % PAPERS.length]);
+      /* 随手贴的随意感：角度 / 水平 / 垂直偏移 + 胶带贴法都按 id 抖动 */
+      el.style.setProperty("--rot", jitter(m.id, "r", -3.6, 3.6).toFixed(2) + "deg");
+      el.style.setProperty("--dx", jitter(m.id, "x", -9, 9).toFixed(1) + "px");
+      el.style.setProperty("--dy", jitter(m.id, "y", -10, 10).toFixed(1) + "px");
+      el.style.setProperty("--tw", jitter(m.id, "w", 56, 88).toFixed(0) + "px");
+      var tape = Math.floor(jitter(m.id, "t", 0, 3)); /* 0 居中 1 偏左 2 偏右 */
+      if (tape === 1) el.classList.add("tape-l");
+      else if (tape === 2) el.classList.add("tape-r");
+
+      var pin = document.createElement("i");
+      pin.className = "pin";
+
+      var head = document.createElement("div");
+      head.className = "who";
+      var ava = document.createElement("span");
+      ava.className = "ava";
+      ava.textContent = (m.nick || "燕").trim().charAt(0).toUpperCase();
+      var meta = document.createElement("span");
+      meta.className = "who-meta";
+      var b = document.createElement("b");
+      b.textContent = m.nick || "无名旅人";
+      var t = document.createElement("time");
+      t.textContent = m.time;
+      meta.appendChild(b); meta.appendChild(t);
+      head.appendChild(ava); head.appendChild(meta);
+      if (m.mine) {
+        var mineTag = document.createElement("em");
+        mineTag.className = "mine";
+        mineTag.textContent = "我的";
+        head.appendChild(mineTag);
+      } else if (!m.real) {
+        /* 站方示例留言（前端离线种子 / 服务端种子），明确标注（C7） */
+        var exTag = document.createElement("em");
+        exTag.className = "mine ex";
+        exTag.textContent = "示例";
+        head.appendChild(exTag);
+      }
+
+      var p = document.createElement("p");
+      p.textContent = m.text;
+
+      var foot = document.createElement("div");
+      foot.className = "foot";
+      var no = document.createElement("span");
+      no.className = "no";
+      no.textContent = "NO." + String(items.length - i).padStart(3, "0");
+      foot.appendChild(no);
+
+      if (m.mine) {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "echo del";
+        del.innerHTML = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6 h12 M8 6 V4.5 A1 1 0 0 1 9 3.5 h2 a1 1 0 0 1 1 1 V6 M6.5 6 l.7 9 a1.5 1.5 0 0 0 1.5 1.4 h2.6 a1.5 1.5 0 0 0 1.5 -1.4 l.7 -9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+        del.setAttribute("aria-label", "删除这条留言");
+        del.addEventListener("click", function () {
+          if (!del.classList.contains("arm")) {
+            del.classList.add("arm");
+            del.title = "再点一次确认删除";
+            setTimeout(function () { del.classList.remove("arm"); del.title = ""; }, 3000);
+            return;
+          }
+          del.disabled = true;
+          YZAuth.api("/api/messages/" + m.id, { method: "DELETE" })
+            .then(function (res) {
+              del.disabled = false;
+              if (res.error) { flash(res.error); return; }
+              flash("便签已撕下");
+              load();
+            })
+            .catch(function () { del.disabled = false; flash("网络错误，稍后再试"); });
+        });
+        foot.appendChild(del);
+      }
+
+      /* 举报（B5）：别人便签上加一个低调入口，登录后可用 */
+      if (online && !m.mine && m.real) {
+        var rep = document.createElement("button");
+        rep.type = "button";
+        rep.className = "report";
+        rep.textContent = "举报";
+        rep.addEventListener("click", function () {
+          if (rep.dataset.done) { flash("你已举报过这条内容"); return; }
+          rep.disabled = true;
+          YZAuth.requireLogin(function () {
+            YZAuth.api("/api/report", { method: "POST", body: JSON.stringify({ type: "message", id: m.id }) })
+              .then(function (r) {
+                rep.disabled = false;
+                if (r.error) { flash(r.error); return; }
+                rep.dataset.done = "1";
+                rep.textContent = "已举报";
+                flash(r.dup ? "你已举报过这条内容，我们会尽快查看" : "举报已收到，我们会尽快查看");
+              })
+              .catch(function () { rep.disabled = false; flash("网络错误，稍后再试"); });
+          });
+        });
+        foot.appendChild(rep);
+      }
+
+      var echo = document.createElement("button");
+      echo.type = "button";
+      echo.className = "echo" + (echoes[m.id] ? " on" : "");
+      echo.innerHTML = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3 C6 7,3 9,3 12.5 A4.5 4.5 0 0 0 10 16 A4.5 4.5 0 0 0 17 12.5 C17 9,14 7,10 3 Z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>'
+        + '<span>' + (m.echo || 0) + '</span>';
+      echo.setAttribute("aria-label", "给这条留言点一个回声");
+      echo.addEventListener("click", function () {
+        var map = loadEcho();
+        var turningOn = !map[m.id];
+        /* 离线时回声只记在自己浏览器（无服务器可存）；在线走真计数 */
+        if (!online) {
+          if (turningOn) map[m.id] = 1; else delete map[m.id];
+          echo.querySelector("span").textContent = Object.keys(map).length && map[m.id] ? 1 : 0;
+          saveEcho(map);
+          echo.classList.toggle("on", turningOn);
+          echo.classList.remove("pop"); void echo.offsetWidth; echo.classList.add("pop");
+          return;
+        }
+        echo.disabled = true;
+        YZAuth.api("/api/messages/" + m.id + "/echo", { method: "POST", body: JSON.stringify({ device: DEVICE, on: turningOn }) })
+          .then(function (r) {
+            echo.disabled = false;
+            if (r.error) { flash(r.error); return; }
+            if (turningOn) map[m.id] = 1; else delete map[m.id];
+            saveEcho(map);
+            echo.classList.toggle("on", turningOn);
+            echo.querySelector("span").textContent = r.count;
+            echo.classList.remove("pop"); void echo.offsetWidth; echo.classList.add("pop");
+          })
+          .catch(function () { echo.disabled = false; flash("网络错误，稍后再试"); });
+      });
+      foot.appendChild(echo);
+
+      el.appendChild(pin); el.appendChild(head); el.appendChild(p); el.appendChild(foot);
+      list.appendChild(el);
+    });
+    if (justId) {
+      var first = list.querySelector(".just");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  var flashTimer = null;
+  function flash(text) {
+    hintEl.textContent = text;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { hintEl.textContent = "按 Ctrl + Enter 直接寄出"; }, 2600);
+  }
+
+  textEl.addEventListener("input", function () {
+    countEl.textContent = textEl.value.length + " / 300";
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = textEl.value.trim();
+    if (!text) { flash("先写点什么再寄出吧"); textEl.focus(); return; }
+    if (!online) { flash("暂时连不上服务器，稍后再试"); return; }
+
+    YZAuth.requireLogin(function () {
+      YZAuth.api("/api/messages", { method: "POST", body: JSON.stringify({ text: text }) })
+        .then(function (res) {
+          if (res.error) { flash(res.error); return; }
+          textEl.value = "";
+          countEl.textContent = "0 / 300";
+          load(res.id); /* 数据回来后再高亮新便签 */
+          flash("已贴到墙上，风会把好消息带远");
+        })
+        .catch(function () { flash("网络错误，稍后再试"); });
+    });
+  });
+
+  textEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit"));
+    }
+  });
+
+  /* 落款展示：登录后用账号昵称（B14），不再让访客随手填 */
+  function renderNick() {
+    var u = YZAuth.user;
+    nickShow.textContent = u ? (u.nick_name || ("旅人" + String(u.phone || "").slice(-4))) : "登录后用你的昵称";
+  }
+  renderNick();
+  YZAuth.ready.then(renderNick);
+
+  load();
+  YZAuth.ready.then(function () { load(); }); /* 登录态就绪后刷新「我的」标记 */
+})();
+</script>
+</body>
+</html>

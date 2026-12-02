@@ -1,0 +1,131 @@
+燕子户外 · 服务器部署包（1Panel 版）
+====================================
+
+解压到站点 index 目录后，按顺序做：
+
+【1】填密钥（3 个占位符文件，改成真实 Key）
+   config.txt        → DeepSeek API Key（必填）
+   qweather_key.txt  → 和风天气 Key（必填）
+   juhe_key.txt      → 聚合数据 Key（可选，12306 兜底）
+
+【2】启动代理（1Panel 终端执行）
+   cd <站点index目录>
+   sed -i 's/^# Environment=YANZI_HOST=0.0.0.0/Environment=YANZI_HOST=0.0.0.0/' deploy/yanzi-proxy.service
+   cp deploy/yanzi-proxy.service /etc/systemd/system/
+   systemctl daemon-reload && systemctl enable --now yanzi-proxy
+   curl http://127.0.0.1:8899/health
+
+【3】网站设置 → 配置文件，在 server{} 内粘贴反代规则
+   （向导会提供，注意 proxy_pass 用 172.17.0.1:8899）
+
+【4】云防火墙放行 TCP 80；8899 不要放行
+
+----------------------------------------
+安全上线检查单（2026-10 安全整改后必做）
+----------------------------------------
+【5】服务器环境变量（一次性设置，两处进程都要拿到）
+   export YZ_PROD=1                 # 生产模式：弱密钥拒启动、验证码不再回显
+   export YZ_JWT_SECRET=<64位随机串> # 后端登录签名密钥（绝不复用示例值）
+   export YZ_PROXY_SECRET=<同上风格> # 代理口令 —— Node 与 proxy.py 两端必须同值！
+   export DEEPSEEK_KEY=<新Key>      # proxy.py 环境变量优先于 config.txt
+   建议写进 systemd 的 Environment= 或 /etc/environment，重启不丢
+
+【6】短信切生产
+   server/config.json: smsProvider 改 "aliyun"，填 accessKeyId/secret/签名/模板
+   （没填之前线上无法收验证码，注册功能不可用）
+
+【7】CORS 白名单改正式域名（默认只有 localhost）
+   后端:  YZ_CORS_ORIGIN=https://你的域名
+   代理:  YZ_ALLOWED_ORIGINS=https://你的域名
+
+【8】自检命令
+   curl http://127.0.0.1:3000/server/index.js   → 应 404（源码不外泄）
+   curl http://127.0.0.1:3000/agent/config.txt  → 应 404（密钥不外泄）
+   curl http://127.0.0.1:8899/health            → 200
+   curl -X POST http://127.0.0.1:8899/v1/chat/completions -H "Content-Type: application/json" -d '{}'
+       → 应 403（无口令的请求被拒）
+
+【9】上线前清库（C8/C9：演示数据不随生产发布）
+   发布包里【不要】带 server/yanzi.db*（含 -shm/-wal），首次启动自动建空库
+   服务器上如已有演示数据，启动前执行：
+       rm -f server/yanzi.db server/yanzi.db-shm server/yanzi.db-wal
+   （演示数据里含站方示例帖/示例留言与测试账号，线上应从零开始）
+   如确需保留示例帖样式，用 server/seed.js 重新灌入 —— 已改为挂在
+   官方账号 10000000000（昵称「燕子户外」）下，不再是无人可管的孤儿帖
+
+【10】Nginx 反向代理 + systemd 进程守护（E6）
+   proxy.py 已是 ThreadingHTTPServer（每请求一线程），小站并发够用；
+   生产建议前置 Nginx 做静态缓存/HTTPS/限流，Node 与 proxy.py 只监听 127.0.0.1。
+   Nginx 站点样例见 agent/nginx.conf（有域名版）与 agent/nginx-ip.conf（纯 IP 版）。
+   systemd 单元示例（/etc/systemd/system/yanzi-web.service）：
+       [Unit]
+       Description=Yanzi Outdoor web
+       After=network.target
+       [Service]
+       WorkingDirectory=/srv/yanzi/server
+       Environment=YZ_PROD=1
+       EnvironmentFile=-/etc/yanzi.env
+       ExecStart=/usr/bin/node index.js
+       Restart=always
+       User=www-data
+       [Install]
+       WantedBy=multi-user.target
+   proxy.py 同理写一个 yanzi-proxy.service（ExecStart=/usr/bin/python3 agent/proxy.py）。
+   启用：systemctl enable --now yanzi-web yanzi-proxy
+   看访问日志（E4 日志走 stdout，journal 自动收）：journalctl -u yanzi-web -f
+
+【11】数据库备份（E7）
+   SQLite 热备（在线安全，不影响写入）：
+       sqlite3 server/yanzi.db ".backup '/backup/yanzi-$(date +%F).db'"
+   cron 每日凌晨 4 点备份并保留 14 天：
+       0 4 * * * sqlite3 /srv/yanzi/server/yanzi.db ".backup '/backup/yanzi-$(date +\%F).db'" && find /backup -name 'yanzi-*.db' -mtime +14 -delete
+   恢复：停服务 → 用备份文件覆盖 server/yanzi.db → 起服务。
+   未来并发真正上来后换 PostgreSQL：所有 SQL 都集中在 server/db.js 的
+   prepare/get/all/run 一层，业务代码不直接碰库 —— 迁移时把这一层换成
+   pg 驱动的预编译语句即可，接口层零改动。
+
+【12】better-sqlite3 原生依赖说明（E9）
+   版本锁定 ^11.3.0。Node 18/20/22（x64 / arm64 / musl 常见平台）官方提供
+   prebuilt 二进制，npm install 直接下载、无需任何编译环境。
+   只有少数场景会触发源码编译（老 armv7、非常见 Node 大版本），此时需要：
+       apt install -y build-essential python3
+   部署建议用 npm ci（按 package-lock.json 精确安装，可复现、不漂移）。
+
+【13】Windows 本机开机自启（开发机方案，与【10】Linux systemd 二选一）
+   已配置：启动文件夹放「燕子户外服务.vbs」一行转发器（源自 agent/start-all-silent.vbs），
+   开机后自动做两件事：
+       1) start-all-silent.vbs 常驻后台，每 8 秒体检 :3000 与 :8899，
+          不在线就直接拉起 node index.js / python proxy.py（不经过任何 .bat），
+          崩溃后 ≤8 秒自动拉回；动作记录见 agent/yanzi-guard.log
+       2) 网站首次在线后用默认浏览器自动打开首页
+   （2026/10/02 改版：旧「vbs → 双 .bat 守护」方案在双击链路下 start-node.bat
+     反复静默失效，故废弃 .bat 中转，vbs 直启进程并自带日志。start-node.bat /
+     start-proxy.bat 仍保留，可手动单独调试用。）
+   密钥已固化，无需环境变量：
+       server/config.json      —— jwtSecret / proxySecret / deepseekKey
+       agent/proxy_secret.txt  —— 代理口令（proxy.py 环境变量为空时兜底读它）
+   注意：
+   1) 脚本编码铁律：.bat 与 .vbs 都必须**纯 ASCII**（od 验证 0 非 ASCII 字节）。
+      中文 Windows 按 GBK 读 UTF-8 无 BOM 脚本，中文字面量全变乱码——bat 炸命令行，
+      vbs 报 80070003 找不到路径。start-all-silent.vbs 的中文路径全部改为运行时
+      推导（GetFile(ScriptFullName) + GetAbsolutePathName），文件内零中文字节。
+   2) 启动文件夹里只有一个一行转发器，真正的自启逻辑全在
+      agent/start-all-silent.vbs（项目内）—— 改开机行为只改它，无需动启动文件夹
+   3) 服务器（Linux）部署仍按【10】用 systemd，勿把本机 bat/vbs 带上去
+
+【14】AI 对话跨页续答（2026/10/03）
+   场景：用户在 AI 生成回答期间点「返回官网」逛别的页面，回来后问题不丢、
+   答案还在（AI 在服务端一直想完，回来直接续上，且不重复计费）。
+   双端机制：
+       服务端 server/index.js /api/ai/chat —— 「续答缓存」：
+       按请求指纹（model+messages+参数 的 sha256）缓存生成过程；
+       客户端中途断开不再销毁上游（AI 在服务端把答案攒完）；
+       同指纹请求在生成中 → 挂起等待原请求算完后重放；
+       已完成 → 10 分钟内直接重放完整结果（响应头 X-Ai-Memo: replay）。
+       客户端 public/agent/app.js —— 「pending 续答」：
+       发送瞬间把整轮 {conv, history, ts} 写入 localStorage（yanzi_pending），
+       正常完成/出错/手动停止即清除；页面加载或切回会话时若发现未答完的
+       问题，自动恢复会话并静默重发同一上下文（toast「小燕继续回答刚才的问题…」），
+       服务端命中指纹直接续上答案。模型未就绪时 resumeSend 每 0.5s 重试（≤30s）。
+   边界：缓存 10 分钟过期（超时回来会重新生成）；同一天内指纹稳定
+   （system prompt 嵌了当天日期）；仅 AI 通道走 /api/ai/chat 中继时生效。

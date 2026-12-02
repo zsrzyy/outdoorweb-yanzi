@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燕子户外 · 户外助手</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="agent.css?v=1023">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== 侧边栏 ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><svg viewBox="0 0 32 32" width="100%" height="100%"><rect width="32" height="32" fill="#1A231E"/><path d="M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z" fill="#E8703A" transform="translate(2.4,2.4) scale(0.85)"/></svg></div>
+      <div>
+        <div class="brand-name">燕子户外</div>
+        <div class="brand-sub">YANZI OUTDOOR</div>
+      </div>
+      <button class="sb-toggle" id="btnCollapse" aria-label="收起侧边栏" title="收起侧边栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg>
+      </button>
+    </div>
+
+    <button class="nav-item" id="navNew">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      新对话
+    </button>
+    <button class="nav-item" id="navCatalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      资料库
+      <span class="count" id="kbCount"></span>
+    </button>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" placeholder="搜索对话" autocomplete="off">
+    </div>
+
+    <div class="nav-sep"></div>
+    <div class="recent-title">最近对话<span class="ttl">3 天自动清理</span></div>
+    <div id="recentList"></div>
+
+    <div class="sidebar-foot">燕子户外 · 户外知识智能助手<br>资料库覆盖天气、车票、装备与安全攻略</div>
+  </aside>
+
+  <div class="mask" id="mask"></div>
+
+  <!-- ===== 主区 ===== -->
+  <main class="main" id="mainArea">
+    <header class="topbar">
+      <button class="collapse-btn" id="btnCollapseOut" aria-label="展开侧边栏" title="展开侧边栏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg>
+      </button>
+      <button class="burger" id="btnBurger" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <span class="topbar-title">户外助手问答</span>
+      <div class="topbar-actions">
+        <select class="model-select" id="modelSelect" title="选择模型"></select>
+        <button class="topbar-btn" id="btnAllData">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <span>全部户外资料</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="content-inner" id="viewRoot"></div>
+    </div>
+
+    <!-- 对话模式输入区（置底） -->
+    <div class="composer-dock" id="composerDock"></div>
+  </main>
+</div>
+
+<!-- 输入框（唯一实例，在欢迎区与对话底栏之间移动） -->
+<div class="composer" id="composer" style="display:none">
+  <input id="askInput" type="text" placeholder="问路线、装备、攻略，或查火车票 / 车次…" autocomplete="off">
+  <button class="send-btn" id="askSend" aria-label="发送" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+  </button>
+  <button class="stop-btn" id="askStop" aria-label="停止生成" style="display:none">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+  </button>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- 购物车浮层 -->
+<div class="cart-mask" id="cartMask"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>装备清单</h3>
+    <button class="cart-close" id="cartClose" aria-label="关闭">×</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>已选 <b id="cartSel">0</b> / <span id="cartTot">0</span> 件</span><span>参考价合计 <b id="cartSum">¥0</b></span></div>
+    <button class="cart-export" id="cartExport">导出装备购买清单</button>
+    <button class="cart-clear" id="cartClear">清空清单</button>
+  </div>
+</div>
+<button class="cart-float" id="cartFloat" style="display:none" aria-label="装备清单">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span class="cart-count" id="cartCount" style="display:none">0</span>
+</button>
+
+<!-- 模型目录不再从云端 SDK 拉取：本项目直连 api.deepseek.com，只认 deepseek-v4-pro / deepseek-flash 两个 ID。
+     原先引入 workbuddy-cloud-sdk 会把平台网关的 30+ 个模型（GLM / Kimi / MiniMax / Auto…）塞进下拉框，
+     选中任何一个都会报 "The supported API model names are deepseek-flash, deepseek-v4-pro"。 -->
+<script src="app.js?v=1029"></script>
+
+<script src="boot.js"></script>
+</body>
+</html>

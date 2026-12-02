@@ -9,7 +9,7 @@
 
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css?v=1017">
-<link rel="stylesheet" href="assets/css/tech-text.css?v=2">
+<link rel="stylesheet" href="assets/css/tech-text.css?v=3">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 12 C9 14,14 13,19 7 C17 13,19 17,25 18 C19 19,15 21,12 27 C13 21,10 16,2 12 Z' fill='%23E8703A'/%3E%3C/svg%3E">
   <script src="assets/js/layout.js?v=1025"></script>
 </head>
@@ -24,8 +24,8 @@
     <span class="ghost-bg" aria-hidden="true">字形</span>
     <div class="wrap">
       <div class="en rv">Vector reveal</div>
-      <h1 class="rv" style="--d:1">鼠标走过的地方，<br>字会变成<em>线条</em>。</h1>
-      <p class="rv" style="--d:2">指针移到哪，哪几个字母就从实心渐变成虚线轮廓，带选择框、尺寸标注和闪动的小方点。指针移开就收回。字母可以用手拖着玩，松开会弹回去。</p>
+      <h1 class="rv" style="--d:1">指针走到哪里，<br>字就变成<em>线条</em>。</h1>
+      <p class="rv" style="--d:2">指针下的那个字母从实心渐变成虚线外轮廓，带选择框、尺寸标注和沿框流动的小方点。可以拖，可以点，指针移开就收回。</p>
     </div>
   </section>
 
@@ -35,29 +35,36 @@
       <div class="tech-text"
            id="ttMain"
            data-tech-text="燕子户外"
+           data-reveal="letter"
+           data-font-weight="600"
+           data-font-size="150"
+           data-letter-spacing="-0.04"
            data-reach="200"
            data-softness="0.7"
-           data-specks="14"
            data-dash-length="4"
-           data-stroke-width="1.4"></div>
+           data-dash-gap="2"
+           data-stroke-width="1.5"
+           data-specks="15"
+           data-accent="#e8703a"
+           style="height:480px"></div>
     </div>
 
     <div class="tt-legend rv" style="--d:1">
-      <span>把指针移到字上才有反应</span>
+      <span>指针移到字上才有反应</span>
       <span>拖动字母，松手回弹</span>
-      <span>点一下，邻居会跟着弹</span>
-      <span>指针移开，效果收回</span>
+      <span>点一下，涟漪传到邻居</span>
+      <span>静止时完全不动</span>
     </div>
 
     <div class="tt-controls rv" style="--d:2">
       <label class="tt-field">
         <span class="k">字号 <b id="vSize">150</b></span>
-        <input type="range" id="pSize" min="70" max="230" step="1" value="150">
+        <input type="range" id="pSize" min="60" max="240" step="1" value="150">
       </label>
 
       <label class="tt-field">
         <span class="k">影响半径 <b id="vReach">200</b></span>
-        <input type="range" id="pReach" min="60" max="340" step="1" value="200">
+        <input type="range" id="pReach" min="60" max="360" step="1" value="200">
       </label>
 
       <label class="tt-field">
@@ -67,35 +74,68 @@
 
       <label class="tt-field">
         <span class="k">虚线长度 <b id="vDash">4</b></span>
-        <input type="range" id="pDash" min="1" max="10" step="1" value="4">
+        <input type="range" id="pDash" min="1" max="12" step="1" value="4">
       </label>
 
       <label class="tt-field">
-        <span class="k">小方点 <b id="vSpecks">14</b></span>
-        <input type="range" id="pSpecks" min="0" max="30" step="1" value="14">
+        <span class="k">虚线间隔 <b id="vGap">2</b></span>
+        <input type="range" id="pGap" min="1" max="12" step="1" value="2">
+      </label>
+
+      <label class="tt-field">
+        <span class="k">描边粗细 <b id="vStroke">1.5</b></span>
+        <input type="range" id="pStroke" min="5" max="40" step="1" value="15">
+      </label>
+
+      <label class="tt-field">
+        <span class="k">小方点 <b id="vSpecks">15</b></span>
+        <input type="range" id="pSpecks" min="0" max="40" step="1" value="15">
       </label>
 
       <div class="tt-field">
         <span class="k">揭示方式</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="tt-chip on" data-reveal="area" type="button">区域</button>
-          <button class="tt-chip" data-reveal="letter" type="button">单字</button>
-          <button class="tt-chip" data-reveal="off" type="button">关闭</button>
+        <div class="tt-group">
+          <button class="tt-chip on" data-reveal="letter" type="button">单字</button>
+          <button class="tt-chip" data-reveal="area" type="button">区域</button>
+        </div>
+      </div>
+
+      <div class="tt-field">
+        <span class="k">入场</span>
+        <div class="tt-group">
+          <button class="tt-chip on" data-intro="none" type="button">无</button>
+          <button class="tt-chip" data-intro="type" type="button">打字</button>
+          <button class="tt-chip" data-intro="assemble" type="button">拼装</button>
+          <button class="tt-chip" data-intro="metrics" type="button">标尺</button>
+        </div>
+      </div>
+
+      <div class="tt-field">
+        <span class="k">开关</span>
+        <div class="tt-group">
+          <button class="tt-chip on" data-flag="selection" type="button">选框</button>
+          <button class="tt-chip on" data-flag="labels" type="button">标签</button>
+          <button class="tt-chip on" data-flag="draggable" type="button">可拖</button>
+          <button class="tt-chip on" data-flag="clickKick" type="button">点击弹</button>
+          <button class="tt-chip" data-flag="guides" type="button">参考线</button>
+          <button class="tt-chip" data-flag="sweep" type="button">自动扫</button>
         </div>
       </div>
 
       <div class="tt-field" style="grid-column:1/-1">
         <span class="k">改文字</span>
-        <input type="text" id="pText" maxlength="12" value="燕子户外"
-               style="width:100%;background:rgba(236,231,220,.04);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink);font:inherit;font-size:13.5px">
+        <div class="tt-group" style="gap:8px">
+          <input type="text" id="pText" maxlength="12" value="燕子户外" class="tt-input">
+          <button class="tt-chip" id="pIntro" type="button">重播入场</button>
+        </div>
       </div>
     </div>
 
     <p class="tt-note rv" style="--d:3">
       原组件是 <code>@react-bits/TechText-JS-CSS</code>，依赖 React + Tailwind + 构建链。
-      这个站是零构建的纯静态页，所以用 Canvas 重写了一遍同样的视觉语言：
-      逐字测量字形 → 按到指针的距离算揭示强度 → 实心与 <code>strokeText</code> 虚线两遍叠绘。
-      没有改项目架构，也没有引入任何依赖。
+      这里逐段移植成原生 JS，保持同一套行为：每个字母预渲染「实心」和「空心轮廓」两张离屏画布，
+      轮廓由 <code>strokeText</code> 描粗后用 <code>destination-out</code> 挖掉内部得到；
+      每帧只做 <code>drawImage</code>，静止时停掉 rAF。
     </p>
 
   </section>
@@ -104,67 +144,102 @@
 <div id="yz-foot"></div><script>YzLayout.foot();</script>
 
 <script src="assets/js/main.js?v=1007"></script>
-<script src="assets/js/tech-text.js?v=2"></script>
+<script src="assets/js/tech-text.js?v=3"></script>
 <script>
 (function () {
   "use strict";
 
   var host = document.getElementById("ttMain");
-  var inst = null;
 
-  function get() {
-    return host.__tech || null;
-  }
-
-  /* 等自动挂载完成 */
-  function ready(fn) {
-    if (host.__tech) { fn(host.__tech); return; }
-    var n = 0;
-    var t = setInterval(function () {
-      if (host.__tech || ++n > 40) {
-        clearInterval(t);
-        if (host.__tech) fn(host.__tech);
-      }
-    }, 50);
-  }
+  function inst() { return host.__tech || null; }
 
   function paint(inp) {
     var min = +inp.min, max = +inp.max, v = +inp.value;
     inp.style.setProperty("--pct", ((v - min) / (max - min) * 100) + "%");
   }
 
-  function bindRange(id, label, apply, fmt) {
+  function bindRange(id, label, key, transform, fmt) {
     var inp = document.getElementById(id);
     var out = document.getElementById(label);
+    if (!inp) return;
     paint(inp);
-    var run = function () {
+    inp.addEventListener("input", function () {
       paint(inp);
-      var v = +inp.value;
-      out.textContent = fmt ? fmt(v) : v;
-      ready(function (t) { apply(t, v); });
-    };
-    inp.addEventListener("input", run);
+      var raw = +inp.value;
+      out.textContent = fmt ? fmt(raw) : raw;
+      var t = inst();
+      if (!t) return;
+      var opts = {};
+      opts[key] = transform ? transform(raw) : raw;
+      t.setOptions(opts);
+    });
+  }
+
+  function ready(fn) {
+    if (inst()) { fn(inst()); return; }
+    var n = 0;
+    var timer = setInterval(function () {
+      if (inst() || ++n > 60) {
+        clearInterval(timer);
+        if (inst()) fn(inst());
+      }
+    }, 40);
   }
 
   ready(function () {
-    bindRange("pSize", "vSize", function (t, v) { t.setOptions({ fontSize: v }); });
-    bindRange("pReach", "vReach", function (t, v) { t.o.reach = v; });
-    bindRange("pSoft", "vSoft", function (t, v) { t.o.softness = v / 100; },
+    bindRange("pSize", "vSize", "fontSize");
+    bindRange("pReach", "vReach", "reach");
+    bindRange("pSoft", "vSoft", "softness", function (v) { return v / 100; },
       function (v) { return (v / 100).toFixed(2); });
-    bindRange("pDash", "vDash", function (t, v) { t.o.dashLength = v; });
-    bindRange("pSpecks", "vSpecks", function (t, v) { t.o.specks = v; t.resize(); });
+    bindRange("pDash", "vDash", "dashLength");
+    bindRange("pGap", "vGap", "dashGap");
+    bindRange("pStroke", "vStroke", "strokeWidth", function (v) { return v / 10; },
+      function (v) { return (v / 10).toFixed(1); });
+    bindRange("pSpecks", "vSpecks", "specks");
 
-    var chips = document.querySelectorAll("[data-reveal]");
-    Array.prototype.forEach.call(chips, function (b) {
+    function group(attr, onPick) {
+      var btns = document.querySelectorAll("[" + attr + "]");
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(btns, function (x) {
+            x.classList.toggle("on", x === b);
+          });
+          onPick(b.getAttribute(attr));
+        });
+      });
+    }
+
+    group("data-reveal", function (v) {
+      ready(function (t) { t.setOptions({ reveal: v }); });
+    });
+
+    group("data-intro", function (v) {
+      ready(function (t) { t.setOptions({ intro: v }); t.restartIntro(); });
+    });
+
+    /* 开关：多选，互不影响 */
+    var flags = { selection: true, labels: true, draggable: true, clickKick: true, guides: false, sweep: false };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-flag]"), function (b) {
       b.addEventListener("click", function () {
-        Array.prototype.forEach.call(chips, function (x) { x.classList.toggle("on", x === b); });
-        ready(function (t) { t.o.reveal = b.getAttribute("data-reveal"); });
+        var key = b.getAttribute("data-flag");
+        flags[key] = !flags[key];
+        b.classList.toggle("on", flags[key]);
+        var patch = {};
+        patch[key] = flags[key];
+        ready(function (t) { t.setOptions(patch); });
       });
     });
 
     var txt = document.getElementById("pText");
     txt.addEventListener("input", function () {
       ready(function (t) { t.setText(txt.value || " "); });
+    });
+
+    document.getElementById("pIntro").addEventListener("click", function () {
+      ready(function (t) {
+        if (t.settings.intro === "none") t.setOptions({ intro: "assemble" });
+        t.restartIntro();
+      });
     });
   });
 })();
